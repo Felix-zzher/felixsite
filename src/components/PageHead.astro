@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  ghost?: string;
+  description?: string;
+  meta?: { icon?: string; text: string }[];
+}
+
+const { eyebrow = 'ARCHIVE / 档案', title, ghost, description, meta = [] } = Astro.props;
+---
+
+<header class="panel page-head">
+  {ghost && <span class="page-head__ghost" aria-hidden="true">{ghost}</span>}
+  <div class="page-head__eyebrow">{eyebrow}</div>
+  <h1>{title}</h1>
+  {description && <p class="page-head__desc">{description}</p>}
+  {meta.length > 0 && (
+    <div class="page-head__meta">
+      {meta.map((item) => (
+        <span>
+          {item.icon && <Icon name={item.icon} class="icon" />}
+          {item.text}
+        </span>
+      ))}
+    </div>
+  )}
+  <div class="page-head__actions"><slot /></div>
+</header>

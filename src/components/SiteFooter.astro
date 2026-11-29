@@ -1,0 +1,68 @@
+---
+import Icon from './Icon.astro';
+import { meta, assets, socials, chibis } from '../data/site';
+
+const footerLinks = [
+  { label: '主页', href: '/' },
+  { label: '金属光年', href: '/posts/' },
+  { label: '归档', href: '/archive/' },
+  { label: '友链', href: '/friends/' },
+  { label: '留言', href: '/guestbook/' },
+  { label: '关于', href: '/about/' },
+  { label: 'RSS', href: '/rss.xml' },
+];
+
+const badges = [
+  { label: 'ASTRO 7', color: '#f5c451' },
+  { label: 'TAILWIND 4', color: '#6fc3d9' },
+  { label: 'ARKNIGHTS', color: '#e4573f' },
+  { label: 'STATIC', color: '#7bd6a4' },
+  { label: 'NO TRACKER', color: '#a88bff' },
+  { label: 'BY-NC-SA', color: '#8b9598' },
+];
+---
+
+<div class="site-footer">
+  <div class="chibi-row" aria-hidden="true">
+    {chibis.map((src) => <img src={src} alt="" loading="lazy" decoding="async" />)}
+  </div>
+
+  <div class="footer-badges">
+    {badges.map((badge) => (
+      <span class="footer-badge" style={`--badge-color:${badge.color}`}>
+        <i class="dot"></i>{badge.label}
+      </span>
+    ))}
+  </div>
+
+  <footer class="panel footer-card">
+    <div class="footer-card__top">
+      <a href="/" class="footer-card__brand">
+        <img src={assets.avatar} alt="" width="38" height="38" />
+        <span>
+          <strong>{meta.name}</strong>
+          <span>{meta.organization}</span>
+        </span>
+      </a>
+      <nav class="footer-card__nav" aria-label="页脚导航">
+        {footerLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+    </div>
+
+    <div class="footer-card__bottom">
+      <span>© 2026 {meta.name} · 内容采用 BY-NC-SA 4.0 许可</span>
+      <span class="footer-uptime">
+        <i></i>
+        <span data-footer-uptime>本站已运行 — 天</span>
+      </span>
+      <span style="display:flex;align-items:center;gap:9px">
+        {socials.slice(0, 4).map((social) => (
+          <a href={social.href ?? '#'} aria-label={social.label} target={social.href?.startsWith('http') ? '_blank' : undefined} rel="noopener">
+            <Icon name={social.icon} size={13} />
+          </a>
+        ))}
+        <a href="#top" aria-label="回到顶部"><Icon name="arrow-up" size={13} /></a>
+      </span>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import Icon from '../components/Icon.astro';
+import { meta, assets, skills, stack, timeline, socials } from '../data/site';
+---
+
+<BaseLayout title="关于我" description={`关于 ${meta.name}：数据、设计、写作与明日方舟。`}>
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <header class="about-banner reveal">
+        <div class="about-banner__bg" style={`background-image:url('${assets.aboutBanner}')`}></div>
+        <div class="about-banner__body">
+          <img class="about-banner__avatar" src={assets.avatar} alt={meta.name} width="84" height="84" />
+          <div>
+            <div class="mono" style="font-size: 13px;letter-spacing:.2em;color:var(--accent)">OPERATOR PROFILE / 博士档案</div>
+            <h1 class="about-banner__name">{meta.name}</h1>
+            <div class="about-banner__tagline">“{meta.tagline}”</div>
+            <div class="about-banner__chips">
+              <span>DATA</span>
+              <span>DESIGN</span>
+              <span>CODE</span>
+              <span>PERSONAL ARCHIVE</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="about-grid">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <section class="panel reveal">
+            <div class="panel__head">
+              <div class="panel__title"><Icon name="user" class="icon" /><strong>关于我</strong></div>
+              <span class="panel__en">BIO / 01</span>
+            </div>
+            <div class="panel__body about-copy">
+              <p>
+                我是 {meta.name}，一个在数据、设计与文字之间来回的人。目前处于 Gap Year，
+                用一段不被课表切割的时间，重新学习如何安排自己的注意力。
+              </p>
+              <p>
+                我关心的问题大多关于「结构」：一座城市如何组织人的流动，一份数据如何被讲成故事，
+                一个网页如何让人愿意多停留几秒。做研究时用 Python 和 SQL，做页面时用 Astro 和
+                TypeScript，写字时用最普通的 Markdown。
+              </p>
+              <p>
+                这个站点是长期维护的个人档案，也是一次把审美偏好具体化的练习。视觉语言来自
+                明日方舟的工业感、留白与克制的浪漫；内容来自真实的生活、阅读和项目。
+              </p>
+            </div>
+          </section>
+
+          <section class="panel reveal">
+            <div class="panel__head">
+              <div class="panel__title"><Icon name="clock" class="icon" /><strong>时间线</strong></div>
+              <span class="panel__en">TIMELINE</span>
+            </div>
+            <div class="panel__body">
+              <div class="about-timeline">
+                {timeline.map((item) => (
+                  <div class="about-timeline__item">
+                    <div class="about-timeline__year">{item.year} / {item.tag}</div>
+                    <div class="about-timeline__title">{item.title}</div>
+                    <div class="about-timeline__desc">{item.description}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section class="panel reveal">
+            <div class="panel__head">
+              <div class="panel__title"><Icon name="bolt" class="icon" /><strong>现在</strong></div>
+              <span class="panel__en">NOW / 2026.11</span>
+            </div>
+            <div class="panel__body now-grid">
+              <div class="now-item">
+                <span class="now-item__label">READING</span>
+                <strong>《景观社会》</strong>
+                <span>以及几篇关于空间数据的论文</span>
+              </div>
+              <div class="now-item">
+                <span class="now-item__label">BUILDING</span>
+                <strong>这个个人主页</strong>
+                <span>继续打磨记录阅读与图片体验</span>
+              </div>
+              <div class="now-item">
+                <span class="now-item__label">LEARNING</span>
+                <strong>Agent 工作流</strong>
+                <span>把重复的分析动作变成可复用工具</span>
+              </div>
+              <div class="now-item">
+                <span class="now-item__label">PLAYING</span>
+                <strong>明日方舟</strong>
+                <span>补剧情，偶尔打一局肉鸽</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:14px">
+          <section class="panel operator-card reveal">
+            <div class="operator-card__bg" style={`background-image:url('${assets.aboutBanner}')`}></div>
+            <img class="operator-card__portrait" src={assets.aboutPortrait} alt="" aria-hidden="true" loading="lazy" />
+            <div class="operator-card__body">
+              <div class="mono" style="font-size: 13px;letter-spacing:.18em;color:var(--accent)">RHODES ISLAND ID</div>
+              <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:4px">
+                <div>
+                  <div style="font-family:var(--font-display);font-size:22px;line-height:1;color:var(--ink-strong)">FELIX</div>
+                  <div class="mono" style="font-size: 13px;letter-spacing:.14em;color:var(--faint);margin-top:4px">DOCTOR / ARCHIVE KEEPER</div>
+                </div>
+                <div class="operator-card__level">90</div>
+              </div>
+              <div style="margin-top:14px">
+                <div class="operator-card__row"><span>CLASS</span><span>SPECIALIST</span></div>
+                <div class="operator-card__row"><span>BRANCH</span><span>ARCHIVE / DATA</span></div>
+                <div class="operator-card__row"><span>BASE</span><span>PERSONAL ARCHIVE</span></div>
+                <div class="operator-card__row"><span>STATUS</span><span style="color:var(--ok)">ONLINE</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel reveal">
+            <div class="panel__head">
+              <div class="panel__title"><Icon name="chart" class="icon" /><strong>能力</strong></div>
+              <span class="panel__en">SKILLS</span>
+            </div>
+            <div class="panel__body">
+              {skills.map((skill) => (
+                <div class="skill-row">
+                  <div class="skill-row__top"><span>{skill.name}</span><span>{skill.level}%</span></div>
+                  <div class="skill-row__bar"><i style={`width:${skill.level}%`}></i></div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section class="panel reveal">
+            <div class="panel__head">
+              <div class="panel__title"><Icon name="cpu" class="icon" /><strong>工具</strong></div>
+              <span class="panel__en">STACK</span>
+            </div>
+            <div class="panel__body">
+              <div class="tag-cloud">
+                {stack.map((item) => <span class="tag">{item}</span>)}
+              </div>
+            </div>
+          </section>
+
+          <section class="panel reveal">
+            <div class="panel__head">
+              <div class="panel__title"><Icon name="mail" class="icon" /><strong>联系</strong></div>
+              <span class="panel__en">CONTACT</span>
+            </div>
+            <div class="panel__body" style="display:flex;flex-direction:column;gap:8px">
+              <a href={`mailto:${meta.email}`} class="about-contact"><Icon name="mail" size={13} /> {meta.email}</a>
+              <button type="button" class="about-contact" data-copy={meta.wechat} style="background:none;border:0;text-align:left;padding:0">
+                <Icon name="wechat" size={13} /> 微信：{meta.wechat}
+              </button>
+              <a href={meta.github} target="_blank" rel="noopener" class="about-contact"><Icon name="github" size={13} /> {meta.github.replace('https://', '')}</a>
+              <div style="display:flex;gap:7px;margin-top:6px">
+                {socials.map((social) => (
+                  <a href={social.href ?? '#'} class="profile__social" aria-label={social.label} target={social.href?.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                    <Icon name={social.icon} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.8fr); gap: 14px; align-items: start; }
+  .about-copy p { font-size: 13px; line-height: 1.95; color: var(--muted); margin-bottom: 10px; }
+  .about-copy p:last-child { margin-bottom: 0; }
+  .now-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .now-item { border: 1px solid var(--line); padding: 10px; background: color-mix(in srgb, var(--ink) 1.5%, transparent); }
+  .now-item__label { display: block; font-family: var(--font-mono); font-size: 13px; letter-spacing: .16em; color: var(--accent); margin-bottom: 4px; }
+  .now-item strong { display: block; font-size: 13px; color: var(--ink); }
+  .now-item span:last-child { display: block; font-size: 13px; line-height: 1.6; color: var(--faint); margin-top: 2px; }
+  .about-contact { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
+  .about-contact:hover { color: var(--accent); }
+  @media (max-width: 1023px) { .about-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .now-grid { grid-template-columns: 1fr; } }
+</style>

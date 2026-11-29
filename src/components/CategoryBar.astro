@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import { categories } from '../data/site';
+import { getCategoryStats } from '../lib/posts';
+
+interface Props {
+  active?: string;
+}
+
+const { active = '' } = Astro.props;
+const stats = await getCategoryStats();
+const total = stats.reduce((sum, item) => sum + item.count, 0);
+---
+
+<nav class="category-bar" aria-label="金属光年分类筛选" data-category-bar>
+  <span class="category-bar__label">FILTER / 筛选</span>
+  <a href="/posts/" class:list={['cat-pill', { 'is-active': !active }]} data-cat-filter="">
+    全部 <span class="cat-pill__count">{String(total).padStart(2, '0')}</span>
+  </a>
+  {categories.map((cat) => {
+    const count = stats.find((item) => item.name === cat.name)?.count ?? 0;
+    return (
+      <a
+        href={`/posts/?category=${encodeURIComponent(cat.name)}`}
+        class:list={['cat-pill', { 'is-active': active === cat.name }]}
+        data-cat-filter={cat.name}
+      >
+        {cat.name}
+        <span class="cat-pill__count">{String(count).padStart(2, '0')}</span>
+      </a>
+    );
+  })}
+  <a href="/archive/" class="cat-pill cat-pill--more">
+    归档 <Icon name="arrow-right" size={11} />
+  </a>
+</nav>

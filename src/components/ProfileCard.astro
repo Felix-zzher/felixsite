@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+import { meta, assets, socials, siteStats } from '../data/site';
+---
+
+<section class="panel profile panel--hover">
+  <div class="profile__cover" style={`--profile-cover:url('${assets.profileCover}')`}>
+    <span class="profile__cover-label">RHODES ISLAND / ID CARD</span>
+  </div>
+  <div class="profile__avatar-wrap">
+    <img class="profile__avatar" src={assets.avatar} alt={`${meta.name} 的头像`} width="84" height="84" />
+    <span class="profile__status" title="在线"></span>
+  </div>
+  <div class="profile__body">
+    <h2 class="profile__name">{meta.name}</h2>
+    <div class="profile__alias">{meta.role}</div>
+    <p class="profile__tagline">“{meta.tagline}”</p>
+
+    <div class="profile__socials">
+      {socials.map((social) =>
+        social.href ? (
+          <a
+            class="profile__social"
+            href={social.href}
+            target={social.href.startsWith('http') ? '_blank' : undefined}
+            rel="noopener"
+            aria-label={social.label}
+            title={social.label}
+          >
+            <Icon name={social.icon} />
+          </a>
+        ) : (
+          <button
+            class="profile__social"
+            type="button"
+            aria-label={`复制 ${social.label}`}
+            title={`复制 ${social.label}`}
+            data-copy={social.copy}
+          >
+            <Icon name={social.icon} />
+          </button>
+        ),
+      )}
+    </div>
+
+    <div class="profile__stats">
+      <div class="profile__stat">
+        <b data-count={siteStats.visitors}>0</b>
+        <span>累计访客</span>
+      </div>
+      <div class="profile__stat">
+        <b data-count={siteStats.views}>0</b>
+        <span>总浏览量</span>
+      </div>
+    </div>
+
+    <div class="profile__footer">
+      <span>ARCHIVE</span>
+      <span class="accent">● ONLINE</span>
+    </div>
+  </div>
+</section>

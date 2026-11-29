@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+import { socialMatrix } from '../data/site';
+---
+
+<section class="panel social-matrix reveal" id="social-matrix">
+  <div class="panel__head">
+    <div class="panel__title">
+      <Icon name="link" class="icon" />
+      <strong>全媒体矩阵</strong>
+    </div>
+    <span class="panel__en">SOCIAL MATRIX / {String(socialMatrix.length).padStart(2, '0')}</span>
+  </div>
+
+  <div class="panel__body">
+    <p class="social-matrix__lead">
+      点击图标或卡片进入对应主页；带「复制」的平台可一键复制 ID / 昵称。
+      部分平台账号仍在整理，标记为「待补充」，后续接入后端后会统一更新。
+    </p>
+
+    <div class="social-matrix__grid">
+      {socialMatrix.map((item) => (
+        <article
+          class:list={['social-card', { 'is-placeholder': item.placeholder }]}
+          style={`--brand:${item.color}`}
+        >
+          <a
+            class="social-card__link"
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`打开 ${item.label}（${item.handle}）`}
+          >
+            <span class="social-card__icon"><Icon name={item.icon} size={21} /></span>
+            <span class="social-card__meta">
+              <span class="social-card__name">{item.label}</span>
+              <span class="social-card__handle" title={item.handle}>{item.handle}</span>
+            </span>
+            <Icon name="external" size={12} class="social-card__external" />
+          </a>
+
+          {item.copy ? (
+            <button
+              type="button"
+              class="social-card__copy"
+              data-copy={item.copy}
+              aria-label={`复制 ${item.label} 账号`}
+              title={`复制 ${item.copy}`}
+            >
+              <Icon name="copy" size={11} />
+              复制
+            </button>
+          ) : item.placeholder ? (
+            <span class="social-card__copy is-disabled">待补充</span>
+          ) : (
+            <span class="social-card__copy is-link">前往</span>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

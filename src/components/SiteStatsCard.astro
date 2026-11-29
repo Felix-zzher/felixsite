@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import { meta } from '../data/site';
+import { getAllPosts, getCategoryStats, getTagStats, wordCount } from '../lib/posts';
+
+const posts = await getAllPosts();
+const cats = await getCategoryStats();
+const tags = await getTagStats();
+const words = posts.reduce((sum, post) => sum + wordCount(post), 0);
+const uptime = Math.max(1, Math.ceil((Date.now() - new Date(meta.since).getTime()) / 86400000));
+---
+
+<section class="panel panel--hover">
+  <div class="panel__head">
+    <div class="panel__title">
+      <Icon name="chart" class="icon" />
+      <strong>站点统计</strong>
+    </div>
+    <span class="panel__en">SYS / STATS</span>
+  </div>
+  <div class="panel__body" style="padding-top:4px;padding-bottom:8px">
+    <div class="stat-list">
+      <div class="stat-row"><span class="stat-row__label"><Icon name="article" class="icon" />篇目</span><span class="stat-row__value">{String(posts.length).padStart(2, '0')}</span></div>
+      <div class="stat-row"><span class="stat-row__label"><Icon name="folder" class="icon" />分类</span><span class="stat-row__value">{String(cats.length).padStart(2, '0')}</span></div>
+      <div class="stat-row"><span class="stat-row__label"><Icon name="tag" class="icon" />标签</span><span class="stat-row__value">{String(tags.length).padStart(2, '0')}</span></div>
+      <div class="stat-row"><span class="stat-row__label"><Icon name="terminal" class="icon" />总字数</span><span class="stat-row__value">{words.toLocaleString('en-US')}</span></div>
+      <div class="stat-row"><span class="stat-row__label"><Icon name="clock" class="icon" />运行时长</span><span class="stat-row__value">{uptime} DAYS</span></div>
+    </div>
+  </div>
+  <span class="panel__corner"></span>
+</section>

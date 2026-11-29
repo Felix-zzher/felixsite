@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { getAllPosts } from '../lib/posts';
+
+const posts = await getAllPosts();
+const postDays = posts.map((post) => {
+  const d = post.data.date;
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+});
+---
+
+<section class="panel panel--hover">
+  <div class="panel__head">
+    <div class="panel__title">
+      <Icon name="calendar" class="icon" />
+      <strong>日历</strong>
+    </div>
+    <span class="panel__en">SCHEDULE</span>
+  </div>
+  <div class="panel__body" style="padding-top:10px">
+    <div class="calendar" data-calendar data-post-days={JSON.stringify(postDays)}>
+      <div class="calendar__head">
+        <span class="calendar__month" data-cal-month>---- / --</span>
+        <div class="calendar__nav">
+          <button type="button" aria-label="上个月" data-cal-prev><Icon name="chevron-left" size={9} /></button>
+          <button type="button" aria-label="下个月" data-cal-next><Icon name="chevron-right" size={9} /></button>
+        </div>
+      </div>
+      <div class="calendar__grid" data-cal-grid></div>
+    </div>
+  </div>
+  <span class="panel__corner"></span>
+</section>

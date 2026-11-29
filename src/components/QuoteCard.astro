@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import { quotes } from '../data/site';
+---
+
+<section class="panel panel--hover">
+  <div class="panel__head">
+    <div class="panel__title">
+      <Icon name="spark" class="icon" />
+      <strong>今日一言</strong>
+    </div>
+    <span class="panel__en">DAILY QUOTE</span>
+  </div>
+  <div class="panel__body">
+    <div class="quote" data-quote>
+      <p class="quote__text" data-quote-text>{quotes[0].text}</p>
+      <p class="quote__author">—— {quotes[0].author}</p>
+    </div>
+  </div>
+  <span class="panel__corner"></span>
+</section>
+
+<script define:vars={{ quotes }}>
+  // 按日期稳定轮换，同一天只显示同一句
+  (() => {
+    const now = new Date();
+    const seed = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    const item = quotes[seed % quotes.length];
+    document.querySelectorAll('[data-quote]').forEach((root) => {
+      const text = root.querySelector('[data-quote-text]');
+      const author = root.querySelector('.quote__author');
+      if (text) text.textContent = item.text;
+      if (author) author.textContent = `—— ${item.author}`;
+    });
+  })();
+</script>

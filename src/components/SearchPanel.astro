@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section class="float-panel" id="search-panel" aria-label="站内搜索" aria-hidden="true">
+  <div class="float-panel__head">
+    <span class="float-panel__title">SEARCH / 站内检索</span>
+    <button class="float-panel__close" type="button" aria-label="关闭搜索" data-close-panel>
+      <Icon name="close" size={13} />
+    </button>
+  </div>
+  <div class="search-input-wrap">
+    <Icon name="search" class="icon" />
+    <input
+      type="search"
+      class="search-input"
+      id="search-input"
+      placeholder="搜索记录、标签、分类…"
+      autocomplete="off"
+      spellcheck="false"
+      aria-label="搜索关键词"
+    />
+    <span class="search-kbd">ESC</span>
+  </div>
+  <div class="search-results" id="search-results">
+    <div class="search-empty">输入关键词开始检索 / TYPE TO SEARCH</div>
+  </div>
+  <div class="search-hint">
+    <span>↑↓ 选择</span>
+    <span>↵ 打开</span>
+    <span>Ctrl + K 唤起</span>
+  </div>
+</section>

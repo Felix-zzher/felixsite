@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroIntro from '../components/HeroIntro.astro';
+import BlogShell from '../components/BlogShell.astro';
+import CategoryBar from '../components/CategoryBar.astro';
+import PostCard from '../components/PostCard.astro';
+import Pagination from '../components/Pagination.astro';
+import Icon from '../components/Icon.astro';
+import { getAllPosts, formatDate } from '../lib/posts';
+
+const posts = await getAllPosts();
+const latest = posts[0]?.data.date;
+---
+
+<BaseLayout>
+  <HeroIntro />
+
+  <div id="main-grid">
+    <BlogShell class="page-grid--home">
+      <CategoryBar />
+
+      <div class="home-log-head reveal">
+        <div>
+          <div class="home-log-head__eyebrow">
+            <Icon name="terminal" size={12} /> OPERATOR'S LOG / 作战记录
+          </div>
+          <h2>最近写下的</h2>
+        </div>
+        <div class="home-log-head__meta">
+          <span>{String(posts.length).padStart(2, '0')} ENTRIES</span>
+          {latest && <span>LAST SYNC · {formatDate(latest)}</span>}
+          <span>PERSONAL ARCHIVE</span>
+        </div>
+      </div>
+
+      <div id="post-list" class="post-list" data-page-size="6">
+        {posts.map((post, index) => (
+          <PostCard post={post} index={index} revealDelay={index * 0.04} />
+        ))}
+      </div>
+
+      <Pagination total={posts.length} pageSize={6} label="PAGE" />
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .home-log-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 20px;
+    flex-wrap: wrap;
+    padding: 10px 2px 2px;
+    margin-top: 2px;
+  }
+  .home-log-head__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 6px;
+    white-space: nowrap;
+  }
+  .home-log-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    line-height: 1;
+    color: var(--ink-strong);
+    font-weight: 600;
+  }
+  .home-log-head__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--faint);
+    padding-bottom: 4px;
+  }
+  @media (max-width: 640px) {
+    .home-log-head { align-items: flex-start; flex-direction: column; gap: 8px; }
+  }
+</style>

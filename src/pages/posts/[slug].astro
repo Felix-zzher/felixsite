@@ -1,0 +1,164 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogShell from '../../components/BlogShell.astro';
+import Icon from '../../components/Icon.astro';
+import { getAllPosts, getAdjacentPosts, formatDate, readingTime, wordCount, type Post } from '../../lib/posts';
+import { categoryMeta } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const cat = categoryMeta(post.data.category);
+const { prev, next } = await getAdjacentPosts(post.id);
+const mins = readingTime(post);
+const words = wordCount(post);
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} image={post.data.cover}>
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <article>
+        <header class="post-hero reveal">
+          <div class="post-hero__bg" style={`background-image:url('${post.data.cover}')`}></div>
+          <div class="post-hero__body">
+            <div class="post-hero__eyebrow">
+              <a
+                href={`/posts/?category=${encodeURIComponent(post.data.category)}`}
+                class="post-cat"
+                style={`--cat-color:${cat.color}`}
+              >
+                {cat.en} / {post.data.category}
+              </a>
+              {post.data.pinned && <span class="post-pin"><Icon name="pin" class="icon" /> PINNED</span>}
+            </div>
+            <h1 class="post-hero__title">{post.data.title}</h1>
+            <p class="post-hero__desc">{post.data.description}</p>
+            <div class="post-hero__meta">
+              <span><Icon name="calendar" class="icon" />{formatDate(post.data.date)}</span>
+              <span><Icon name="clock" class="icon" />{mins} MIN READ</span>
+              <span><Icon name="terminal" class="icon" />{words.toLocaleString('en-US')} 字</span>
+              <span><Icon name="tag" class="icon" />{post.data.tags.slice(0, 3).join(' / ')}</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="article-layout" style="margin-top:18px">
+          <div class="article-main">
+            <div class="panel" style="padding:8px 26px 26px">
+              <div class="prose">
+                <Content />
+              </div>
+
+              <div class="post-card__tags" style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line)">
+                {post.data.tags.map((tag) => (
+                  <a href={`/tags/#${encodeURIComponent(tag)}`} class="tag">#{tag}</a>
+                ))}
+              </div>
+            </div>
+
+            <nav class="post-nav" aria-label="上一篇与下一篇">
+              {prev ? (
+                <a href={`/posts/${prev.id}/`} class="post-nav__item">
+                  <span class="post-nav__label">← PREVIOUS / 上一篇</span>
+                  <span class="post-nav__title">{prev.data.title}</span>
+                </a>
+              ) : (
+                <span class="post-nav__item" style="opacity:.45">
+                  <span class="post-nav__label">← PREVIOUS</span>
+                  <span class="post-nav__title">已经是第一篇</span>
+                </span>
+              )}
+              {next ? (
+                <a href={`/posts/${next.id}/`} class="post-nav__item post-nav__item--next">
+                  <span class="post-nav__label">NEXT / 下一篇 →</span>
+                  <span class="post-nav__title">{next.data.title}</span>
+                </a>
+              ) : (
+                <span class="post-nav__item post-nav__item--next" style="opacity:.45">
+                  <span class="post-nav__label">NEXT →</span>
+                  <span class="post-nav__title">已经是最新一篇</span>
+                </span>
+              )}
+            </nav>
+
+            <section class="panel comments" id="comments">
+              <div class="panel__head">
+                <div class="panel__title">
+                  <Icon name="message" class="icon" />
+                  <strong>评论</strong>
+                </div>
+                <span class="panel__en">LOCAL / DEMO</span>
+              </div>
+              <div class="panel__body">
+                <form class="comment-form" data-comment-form data-post-id={post.id}>
+                  <input type="text" name="name" placeholder="你的名字" maxlength="24" autocomplete="nickname" />
+                  <div style="display:flex;align-items:center;font-family:var(--font-mono);font-size: 13px;color:var(--faint);letter-spacing:.08em">
+                    LOCAL ONLY · 本地演示
+                  </div>
+                  <textarea name="text" placeholder="写点什么…（保存在当前浏览器）" maxlength="400" required></textarea>
+                  <button type="submit" class="btn btn--primary" style="grid-column:1/-1;justify-self:start">
+                    <Icon name="send" class="icon" /> 发表评论
+                  </button>
+                </form>
+                <div class="comment-list" data-comment-list></div>
+                <p class="form-note" style="margin-top:12px">
+                  当前为本地演示评论，刷新后仍会保留；接入 Waline / Giscus 后可实现跨设备同步与审核。
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <aside class="toc" aria-label="记录目录" data-toc>
+            <div class="panel">
+              <div class="panel__head">
+                <div class="panel__title">
+                  <Icon name="list" class="icon" />
+                  <strong>目录</strong>
+                </div>
+                <span class="panel__en">TOC</span>
+              </div>
+              <div class="panel__body" style="padding:9px 8px 12px">
+                <div class="toc__list">
+                  {toc.length > 0 ? (
+                    toc.map((heading) => (
+                      <a
+                        class:list={['toc__link', { 'toc__link--h3': heading.depth === 3 }]}
+                        href={`#${heading.slug}`}
+                      >
+                        {heading.text}
+                      </a>
+                    ))
+                  ) : (
+                    <span class="mono" style="font-size: 13px;color:var(--faint);padding:6px 8px">暂无目录</span>
+                  )}
+                </div>
+              </div>
+            </div>
+            <div class="panel" style="margin-top:12px">
+              <div class="panel__body" style="padding:12px">
+                <div class="mono" style="font-size: 13px;letter-spacing:.14em;color:var(--faint)">DOC INFO</div>
+                <div class="operator-card__row" style="margin-top:6px"><span>分类</span><span>{post.data.category}</span></div>
+                <div class="operator-card__row"><span>字数</span><span>{words}</span></div>
+                <div class="operator-card__row"><span>阅读</span><span>{mins} MIN</span></div>
+                <div class="operator-card__row" style="border-bottom:0"><span>更新</span><span>{formatDate(post.data.updated ?? post.data.date)}</span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </article>
+    </BlogShell>
+  </div>
+</BaseLayout>

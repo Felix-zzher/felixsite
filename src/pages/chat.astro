@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { meta } from '../data/site';
+
+const members = [
+  { name: '阿米娅', en: 'AMIYA', avatar: '/images/q_amiya.png', status: '在线' },
+  { name: 'W', en: 'W', avatar: '/images/q_dusk.png', status: '在线' },
+  { name: '德克萨斯', en: 'TEXAS', avatar: '/images/q_texas.png', status: '在线' },
+  { name: '慕斯', en: 'MOUSSE', avatar: '/images/q_mousse.png', status: '离开' },
+];
+---
+
+<BaseLayout title="咖啡厅" description="博士的咖啡间：一个缓慢、安静的聊天室。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="CHAT / 咖啡间"
+        title="罗德岛咖啡厅"
+        ghost="COM"
+        description="一个不需要秒回的地方。聊聊近况、技术、音乐，或者只是坐下来喝点东西。"
+        meta={[
+          { icon: 'chat', text: '4 人在线' },
+          { icon: 'shield', text: '本地演示房间' },
+          { icon: 'clock', text: '消息保存在浏览器' },
+        ]}
+      >
+        <a href="/guestbook/" class="btn btn--small"><Icon name="message" class="icon" /> 留言板</a>
+        <a href="/friends/" class="btn btn--small"><Icon name="friends" class="icon" /> 友链</a>
+      </PageHead>
+
+      <div class="chat-shell">
+        <section class="panel chat-box">
+          <div class="chat-head">
+            <img class="chat-head__avatar" src="/images/q_amiya.png" alt="" />
+            <div>
+              <div class="chat-head__title">罗德岛咖啡厅 · #general</div>
+              <div class="chat-head__status">● 4 ONLINE · 信号稳定</div>
+            </div>
+            <span class="mono" style="margin-left:auto;font-size: 13px;letter-spacing:.1em;color:var(--faint)">ROOM-07</span>
+          </div>
+
+          <div class="chat-log" data-chat-log>
+            <noscript><p class="form-note">需要启用 JavaScript 才能加载聊天记录。</p></noscript>
+          </div>
+
+          <div class="chat-emoji">
+            {['☕', '🌙', '✨', '📎', '🫡', '🐰'].map((emoji) => (
+              <button type="button" data-chat-emoji aria-label={`插入 ${emoji}`}>{emoji}</button>
+            ))}
+            <span class="mono" style="margin-left:auto;font-size: 13px;color:var(--faint);letter-spacing:.08em">LOCAL DEMO</span>
+          </div>
+
+          <form class="chat-input" data-chat-form>
+            <input type="text" data-chat-input placeholder="说点什么…（Enter 发送）" maxlength="200" autocomplete="off" aria-label="聊天输入" />
+            <button type="submit" class="btn btn--primary btn--small"><Icon name="send" class="icon" /> 发送</button>
+          </form>
+        </section>
+
+        <aside class="chat-side">
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><Icon name="friends" class="icon" /><strong>在线成员</strong></div>
+              <span class="panel__en">04 / 06</span>
+            </div>
+            <div class="panel__body" style="padding-top:6px">
+              {members.map((member) => (
+                <div class="chat-user">
+                  <img src={member.avatar} alt="" loading="lazy" />
+                  <span>{member.name}</span>
+                  <i style={member.status === '离开' ? 'background:var(--faint)' : ''}></i>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <div class="panel__title"><Icon name="info" class="icon" /><strong>房间规则</strong></div>
+            </div>
+            <div class="panel__body">
+              <ul style="display:flex;flex-direction:column;gap:6px">
+                <li class="form-note">· 友善、具体、不刷屏。</li>
+                <li class="form-note">· 不讨论敏感与违法内容。</li>
+                <li class="form-note">· 转载注明来源。</li>
+                <li class="form-note">· 慢一点回复也没关系。</li>
+              </ul>
+              <p class="form-note" style="margin-top:10px">
+                当前为前端演示，消息仅保存在你的浏览器。若要真实多人在线，可接入 Waline、Matrix 或自建 WebSocket 服务。
+              </p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__body" style="padding:12px">
+              <div class="mono" style="font-size: 13px;letter-spacing:.14em;color:var(--faint)">ROOM INFO</div>
+              <div class="operator-card__row" style="margin-top:6px"><span>房间</span><span>#general</span></div>
+              <div class="operator-card__row"><span>创建</span><span>2026.07.08</span></div>
+              <div class="operator-card__row" style="border-bottom:0"><span>管理员</span><span>{meta.shortName}</span></div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </BlogShell>
+  </div>
+</BaseLayout>

@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import SocialMatrix from '../components/SocialMatrix.astro';
+import { friends, meta } from '../data/site';
+---
+
+<BaseLayout title="友链" description="Felix 的友链与友链申请说明。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="FRIENDS / 信号互联"
+        title="友链"
+        ghost="LINK"
+        description="互联网上一些值得被看见的小站。交换链接不是交换流量，而是交换一个长期观察彼此的窗口。"
+        meta={[
+          { icon: 'friends', text: `${friends.length} 个站点` },
+          { icon: 'link', text: '欢迎交换友链' },
+          { icon: 'shield', text: '人工检查 · 无跟踪' },
+        ]}
+      >
+        <a href="#social-matrix" class="btn btn--primary"><Icon name="link" class="icon" /> 全媒体矩阵</a>
+        <a href="#apply" class="btn btn--small"><Icon name="send" class="icon" /> 申请友链</a>
+        <a href="/" class="btn btn--small"><Icon name="home" class="icon" /> 返回主页</a>
+      </PageHead>
+
+      <SocialMatrix />
+
+      <div class="friend-grid">
+        {friends.map((friend) => (
+          <article class="panel friend-card reveal" style={`--fr-color:${friend.color}`}>
+            <img class="friend-card__avatar" src={friend.avatar} alt={`${friend.name} 的头像`} loading="lazy" width="52" height="52" />
+            <div class="friend-card__body">
+              <div class="friend-card__top">
+                <span class="friend-card__name">{friend.name}</span>
+                <span class="friend-card__en">{friend.en}</span>
+              </div>
+              <p class="friend-card__slogan">{friend.slogan}</p>
+              <div class="friend-card__meta">
+                <span>UPDATED {friend.updated}</span>
+                <span>VISITS {friend.visits.toLocaleString('en-US')}</span>
+              </div>
+              <div class="friend-card__tags">
+                {friend.tags.map((tag) => <span class="tag">#{tag}</span>)}
+              </div>
+            </div>
+            <a
+              href={friend.url}
+              target={friend.url.startsWith('http') ? '_blank' : undefined}
+              rel="noopener"
+              class="friend-card__go"
+              aria-label={`访问 ${friend.name}`}
+            >
+              <Icon name="external" size={14} />
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <section class="panel" id="apply">
+        <div class="panel__head">
+          <div class="panel__title"><Icon name="link" class="icon" /><strong>申请友链</strong></div>
+          <span class="panel__en">EXCHANGE / 申请</span>
+        </div>
+        <div class="panel__body">
+          <div class="friend-apply-grid">
+            <div>
+              <p style="font-size: 13px;line-height:1.8;color:var(--muted)">
+                请先在贵站添加本站信息，再填写下面的表单。我会在几天内访问确认，
+                内容以原创、可长期访问、无大量广告为宜。
+              </p>
+              <div class="friend-info">
+                <div><span>NAME</span><b>{meta.name}</b></div>
+                <div><span>URL</span><b>https://your-domain.com</b></div>
+                <div><span>DESC</span><b>{meta.tagline}</b></div>
+                <div><span>AVATAR</span><b>{meta.avatar}</b></div>
+              </div>
+            </div>
+            <form class="form-grid" data-friend-form>
+              <div class="form-field">
+                <label for="friend-name">站点名称</label>
+                <input id="friend-name" name="name" type="text" placeholder="你的站点名" required maxlength="40" />
+              </div>
+              <div class="form-field">
+                <label for="friend-url">站点地址</label>
+                <input id="friend-url" name="url" type="url" placeholder="https://…" required />
+              </div>
+              <div class="form-field form-field--full">
+                <label for="friend-desc">一句话简介</label>
+                <input id="friend-desc" name="desc" type="text" placeholder="用一句话介绍你的站点" maxlength="80" />
+              </div>
+              <div class="form-field form-field--full">
+                <label for="friend-avatar">头像地址</label>
+                <input id="friend-avatar" name="avatar" type="url" placeholder="https://…/avatar.png" />
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn--primary"><Icon name="send" class="icon" /> 提交申请</button>
+                <span class="form-note">当前为前端演示，不会真正发送。</span>
+              </div>
+              <p class="form-note" data-friend-msg hidden style="color:var(--ok);grid-column:1/-1">
+                ✓ 已记录在本地。接入表单服务后即可真正发送。
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .friend-card { padding: 14px 40px 14px 14px; }
+  .friend-card__go {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    width: 26px; height: 26px; display: grid; place-items: center;
+    border: 1px solid var(--line); color: var(--faint); transition: .18s;
+  }
+  .friend-card__go:hover { color: var(--accent); border-color: var(--accent); }
+  .friend-apply-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
+  .friend-info { margin-top: 12px; border-top: 1px solid var(--line); }
+  .friend-info div { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 13px; }
+  .friend-info span { width: 54px; color: var(--faint); flex: 0 0 auto; }
+  .friend-info b { color: var(--ink); font-weight: 400; word-break: break-all; }
+  @media (max-width: 860px) { .friend-apply-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-friend-form]');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const msg = document.querySelector<HTMLElement>('[data-friend-msg]');
+    if (msg) msg.hidden = false;
+    form.reset();
+  });
+</script>

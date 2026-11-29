@@ -1,0 +1,43 @@
+---
+import LeftSidebar from './LeftSidebar.astro';
+import RightSidebar from './RightSidebar.astro';
+import ProfileCard from './ProfileCard.astro';
+import AnnouncementCard from './AnnouncementCard.astro';
+import SiteFooter from './SiteFooter.astro';
+
+interface Props {
+  class?: string;
+  footer?: boolean;
+  right?: boolean;
+}
+
+const { class: className = '', footer = true, right = true } = Astro.props;
+---
+
+<div class:list={['page-grid', className]}>
+  <aside class="rail left" aria-label="个人信息与站点小组件">
+    <div class="rail__sticky">
+      <LeftSidebar />
+    </div>
+  </aside>
+
+  <div class="center-col">
+    <slot />
+
+    <div class="mobile-rail" aria-label="移动端小组件">
+      <ProfileCard />
+      <AnnouncementCard />
+      <RightSidebar />
+    </div>
+
+    {footer && <SiteFooter />}
+  </div>
+
+  {right && (
+    <aside class="rail right" aria-label="时间、统计与日历小组件">
+      <div class="rail__sticky">
+        <RightSidebar />
+      </div>
+    </aside>
+  )}
+</div>

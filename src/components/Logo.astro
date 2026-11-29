@@ -1,0 +1,22 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 28, class: className = '' } = Astro.props;
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d="M32 5 56 18v28L32 59 8 46V18z" stroke="currentColor" stroke-width="2" opacity="0.9" />
+  <path d="M32 12 49 21v20L32 50 15 41V21z" stroke="currentColor" stroke-width="1" opacity="0.45" />
+  <path d="M32 20v17M24 26l8-6 8 6M24 37l8 6 8-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" />
+  <path d="M32 43v8" stroke="currentColor" stroke-width="1" opacity="0.6" />
+</svg>

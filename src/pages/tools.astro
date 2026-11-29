@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { tools } from '../data/site';
+---
+
+<BaseLayout title="工具" description="Felix 的小工具与站点资源。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="TOOLS / 工具间"
+        title="工具"
+        ghost="LAB"
+        description="一些自己做的小工具，以及这个站点会一直用下去的外部服务。能解决问题的工具不需要很复杂。"
+        meta={[
+          { icon: 'tools', text: `${tools.length} 个入口` },
+          { icon: 'spark', text: '前端即时计算' },
+          { icon: 'shield', text: '不上传数据' },
+        ]}
+      >
+        <a href="#random-operator" class="btn btn--small"><Icon name="spark" class="icon" /> 随机干员</a>
+        <a href="#word-counter" class="btn btn--small"><Icon name="article" class="icon" /> 字数统计</a>
+      </PageHead>
+
+      <div class="tool-grid">
+        {tools.map((tool) => (
+          <a href={tool.href} class="panel tool-card reveal" target={tool.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+            <span class="tool-card__status">{tool.status}</span>
+            <span class="tool-card__icon"><Icon name={tool.icon} size={16} /></span>
+            <span class="tool-card__name">{tool.name}</span>
+            <span class="tool-card__en">{tool.en}</span>
+            <span class="tool-card__desc">{tool.desc}</span>
+          </a>
+        ))}
+      </div>
+
+      <section class="panel reveal" id="random-operator">
+        <div class="panel__head">
+          <div class="panel__title"><Icon name="spark" class="icon" /><strong>随机干员</strong></div>
+          <span class="panel__en">RANDOM OPERATOR</span>
+        </div>
+        <div class="panel__body">
+          <p class="form-note">不知道今天该做什么？让罗德岛替你决定一位学习搭档。</p>
+          <div class="operator-pick">
+            <img src="/images/q_amiya.png" alt="随机干员" data-random-image />
+            <div>
+              <strong data-random-name>阿米娅</strong>
+              <span data-random-en>RHODES ISLAND / AMIYA</span>
+              <div style="margin-top:10px">
+                <button type="button" class="btn btn--primary btn--small" data-random-operator>
+                  <Icon name="spark" class="icon" /> 抽取一位
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel reveal" id="word-counter">
+        <div class="panel__head">
+          <div class="panel__title"><Icon name="article" class="icon" /><strong>字数统计</strong></div>
+          <span class="panel__en">WORD COUNTER</span>
+        </div>
+        <div class="panel__body">
+          <div class="tool-demo">
+            <textarea data-word-input placeholder="把草稿粘贴到这里，实时统计中英文字符与预计阅读时间…"></textarea>
+            <div class="tool-result" data-word-output>
+              <span>中文字符 0</span><span>英文词 0</span><span>总字符 0</span><span>阅读约 1 分钟</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel reveal" id="palette">
+        <div class="panel__head">
+          <div class="panel__title"><Icon name="palette" class="icon" /><strong>配色板</strong></div>
+          <span class="panel__en">PALETTE / TYPO</span>
+        </div>
+        <div class="panel__body">
+          <p class="form-note">本站使用的泰拉工业色板。全站通过 CSS 变量控制，修改 <code style="color:var(--accent)">:root</code> 即可换肤。</p>
+          <div class="palette-row">
+            <span style="background:#080a0b" data-label="INK"></span>
+            <span style="background:#111619" data-label="PANEL"></span>
+            <span style="background:#f5c451" data-label="AMBER"></span>
+            <span style="background:#6fc3d9" data-label="RHODES"></span>
+            <span style="background:#e4573f" data-label="DANGER"></span>
+            <span style="background:#7bd6a4" data-label="MEDIC"></span>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:28px;font-family:var(--font-mono);font-size: 13px;color:var(--faint)">
+            <span>DISPLAY / Chakra Petch</span>
+            <span>BODY / Noto Sans SC</span>
+            <span>MONO / JetBrains Mono</span>
+          </div>
+        </div>
+      </section>
+    </BlogShell>
+  </div>
+</BaseLayout>

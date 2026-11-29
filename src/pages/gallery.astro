@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { gallery } from '../data/site';
+---
+
+<BaseLayout title="相册" description="Felix 收集的明日方舟视觉档案。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="GALLERY / 视觉档案"
+        title="相册"
+        ghost="IMG"
+        description="收集的插画、角色与 Q 版小人。它们不一定属于同一个故事，但共享一种气质：冷、克制、偶尔温柔。"
+        meta={[
+          { icon: 'album', text: `${gallery.length} 张图片` },
+          { icon: 'eye', text: '点击查看大图' },
+          { icon: 'shield', text: '仅作个人收藏展示' },
+        ]}
+      >
+        <a href="#gallery-grid" class="btn btn--small"><Icon name="grid" class="icon" /> 开始浏览</a>
+        <a href="/about/" class="btn btn--small"><Icon name="info" class="icon" /> 关于收藏</a>
+      </PageHead>
+
+      <div class="gallery-filters">
+        <button class="cat-pill is-active" type="button" data-gallery-filter="all">全部 <span class="cat-pill__count">{String(gallery.length).padStart(2, '0')}</span></button>
+        <button class="cat-pill" type="button" data-gallery-filter="scene">场景</button>
+        <button class="cat-pill" type="button" data-gallery-filter="operator">角色</button>
+        <button class="cat-pill" type="button" data-gallery-filter="chibi">Q 版</button>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        {gallery.map((item) => (
+          <button
+            type="button"
+            class:list={['gallery-item', `gallery-item--${item.ratio}`]}
+            data-gallery-item
+            data-group={item.group}
+            data-lightbox-src={item.src}
+            data-lightbox-title={`${item.title} / ${item.en}`}
+            aria-label={`查看 ${item.title}`}
+          >
+            <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+            <span class="gallery-item__overlay">
+              <span class="gallery-item__title">{item.title}</span>
+              <span class="gallery-item__en">{item.en}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <p class="form-note" style="text-align:center;padding:10px 0">
+        图片版权归原作者 / 鹰角网络所有，仅用于个人站点的视觉展示。若需删除请联系我。
+      </p>
+    </BlogShell>
+  </div>
+
+  <div class="lightbox" data-lightbox aria-label="图片预览" role="dialog" aria-modal="true">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="关闭预览">
+      <Icon name="close" size={16} />
+    </button>
+    <img src="" alt="" data-lightbox-image />
+    <div class="lightbox__caption" data-lightbox-caption></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .gallery-item { padding: 0; background: var(--panel-2); border-radius: 0; text-align: left; }
+  .gallery-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>

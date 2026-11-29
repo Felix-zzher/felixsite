@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { placeholderPages } from '../data/site';
+
+export function getStaticPaths() {
+  return placeholderPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: (typeof placeholderPages)[number];
+}
+
+const { page } = Astro.props;
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow={page.eyebrow}
+        title={page.title}
+        ghost={page.en.split(' ')[0]}
+        description={page.description}
+        meta={[
+          { icon: page.icon, text: `${page.en}` },
+          { icon: 'clock', text: '施工中' },
+          { icon: 'shield', text: '档案尚未解密' },
+        ]}
+      >
+        <a href="/" class="btn btn--small"><Icon name="home" class="icon" /> 返回主页</a>
+        <a href="/guestbook/" class="btn btn--small"><Icon name="message" class="icon" /> 催更</a>
+      </PageHead>
+
+      <section class="panel placeholder-hero reveal">
+        <div class="placeholder-hero__icon"><Icon name={page.icon} size={22} /></div>
+        <h1>{page.title}</h1>
+        <div class="placeholder-hero__en">{page.en} / {page.eyebrow}</div>
+        <p>{page.description}</p>
+
+        <div class="placeholder-progress">
+          <div class="placeholder-progress__top">
+            <span>BUILD PROGRESS</span>
+            <span>{page.progress}%</span>
+          </div>
+          <div class="placeholder-progress__bar"><i style={`width:${page.progress}%`}></i></div>
+        </div>
+
+        <ul class="placeholder-list">
+          {page.notes.map((note) => <li>{note}</li>)}
+        </ul>
+
+        <div class="mono" style="margin-top:22px;font-size: 13px;letter-spacing:.14em;color:var(--faint)">
+          STATUS / UNDER CONSTRUCTION — 该档案正在整理中，欢迎在留言板催更。
+        </div>
+      </section>
+
+      <section class="panel reveal">
+        <div class="panel__head">
+          <div class="panel__title"><Icon name="terminal" class="icon" /><strong>终端输出</strong></div>
+          <span class="panel__en">SYS.LOG</span>
+        </div>
+        <div class="panel__body" style="font-family:var(--font-mono);font-size: 13px;line-height:2;color:var(--muted)">
+          <div><span style="color:var(--accent)">$</span> open archive /{page.slug}</div>
+          <div><span style="color:var(--accent)">$</span> status --check</div>
+          <div style="color:var(--faint)">→ module not fully initialized …</div>
+          <div><span style="color:var(--accent)">$</span> echo "come back later"</div>
+          <div>come back later<span class="cursor" style="display:inline-block;width:6px;height:11px;background:var(--accent);margin-left:3px;vertical-align:middle;animation:blink 1.2s step-end infinite"></span></div>
+        </div>
+      </section>
+    </BlogShell>
+  </div>
+</BaseLayout>

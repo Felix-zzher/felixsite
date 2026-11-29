@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { getTagStats } from '../lib/posts';
+
+const tags = (await getTagStats()).slice(0, 16);
+---
+
+<section class="panel panel--hover">
+  <div class="panel__head">
+    <div class="panel__title">
+      <Icon name="tag" class="icon" />
+      <strong>标签</strong>
+    </div>
+    <a href="/tags/" class="panel__link">ALL <Icon name="arrow-right" size={10} /></a>
+  </div>
+  <div class="panel__body">
+    <div class="tag-cloud">
+      {tags.map((tag) => (
+        <a href={`/tags/#${encodeURIComponent(tag.name)}`} class="tag">#{tag.name}</a>
+      ))}
+    </div>
+  </div>
+  <span class="panel__corner"></span>
+</section>

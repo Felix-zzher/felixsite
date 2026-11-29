@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { meta } from '../data/site';
+---
+
+<section class="panel announce panel--hover">
+  <div class="panel__head">
+    <div class="panel__title">
+      <Icon name="message" class="icon" />
+      <strong>欢迎来访者</strong>
+    </div>
+    <span class="panel__en">01</span>
+  </div>
+  <div class="panel__body" style="position:relative">
+    <p class="announce__text">
+      你好，我是 <strong>{meta.shortName}</strong>。这里是我的个人档案与长期写作现场，
+      记录数据、代码、影像，以及缓慢生长的日常。<br />
+      本站已开源，欢迎交换友链。
+    </p>
+    <div class="announce__actions">
+      <a href="/about/" class="btn btn--small">
+        <Icon name="user" class="icon" /> 了解更多
+      </a>
+      <a href={meta.github} target="_blank" rel="noopener" class="btn btn--small">
+        <Icon name="github" class="icon" /> 开源地址
+      </a>
+    </div>
+  </div>
+  <span class="panel__corner"></span>
+</section>

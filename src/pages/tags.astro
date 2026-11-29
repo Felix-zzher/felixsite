@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { getTagStats, getAllPosts, formatDate } from '../lib/posts';
+
+const tags = await getTagStats();
+const posts = await getAllPosts();
+const max = Math.max(...tags.map((tag) => tag.count), 1);
+---
+
+<BaseLayout title="标签" description="用标签索引 Felix 的记录。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="TAGS / 关键词索引"
+        title="标签"
+        ghost="TAG"
+        description="标签是记录之间较细的连接。点击任意关键词，看看它把哪些记录串在一起。"
+        meta={[
+          { icon: 'tag', text: `${tags.length} 个标签` },
+          { icon: 'article', text: `${posts.length} 篇记录` },
+        ]}
+      >
+        <a href="/posts/" class="btn btn--small"><Icon name="grid" class="icon" /> 全部记录</a>
+        <a href="/categories/" class="btn btn--small"><Icon name="folder" class="icon" /> 按分类</a>
+      </PageHead>
+
+      <section class="panel reveal">
+        <div class="panel__head">
+          <div class="panel__title"><Icon name="tag" class="icon" /><strong>全部标签</strong></div>
+          <span class="panel__en">TAG CLOUD</span>
+        </div>
+        <div class="panel__body">
+          <div class="tag-cloud" style="gap:7px">
+            {tags.map((tag) => (
+              <a
+                href={`#${encodeURIComponent(tag.name)}`}
+                class="tag"
+                style={`font-size:${9 + Math.round((tag.count / max) * 5)}px;padding:${4 + Math.round((tag.count / max) * 3)}px ${9 + Math.round((tag.count / max) * 5)}px`}
+              >
+                #{tag.name} <span style="opacity:.55;margin-left:3px">{tag.count}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div class="tag-sections">
+        {tags.map((tag) => {
+          const related = posts.filter((post) => post.data.tags.includes(tag.name));
+          return (
+            <section class="panel tag-section reveal" id={tag.name}>
+              <div class="panel__head">
+                <div class="panel__title"><Icon name="tag" class="icon" /><strong>#{tag.name}</strong></div>
+                <span class="panel__en">{String(tag.count).padStart(2, '0')} POSTS</span>
+              </div>
+              <div class="panel__body" style="padding-top:7px">
+                {related.map((post) => (
+                  <a href={`/posts/${post.id}/`} class="tag-post-row">
+                    <span class="mono" style="font-size: 13px;color:var(--faint)">{formatDate(post.data.date)}</span>
+                    <span>{post.data.title}</span>
+                    <span class="mono" style="font-size: 13px;color:var(--faint);margin-left:auto">{post.data.category}</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .tag-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tag-post-row { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .tag-post-row:last-child { border-bottom: 0; }
+  .tag-post-row:hover { color: var(--accent); }
+  @media (max-width: 760px) { .tag-sections { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,67 @@
+---
+import Icon from './Icon.astro';
+import { tracks } from '../data/site';
+const track = tracks[0];
+---
+
+<section class="float-panel" id="music-panel" aria-label="音乐播放器" aria-hidden="true">
+  <div class="float-panel__head">
+    <span class="float-panel__title">AUDIO / 背景音乐</span>
+    <button class="float-panel__close" type="button" aria-label="关闭播放器" data-close-panel>
+      <Icon name="close" size={13} />
+    </button>
+  </div>
+  <div class="music-panel__body">
+    <div class="music-panel__now">
+      <img src={track.cover} alt={`${track.title} 封面`} class="music-cover" data-music-cover width="58" height="58" />
+      <div style="min-width:0">
+        <div class="music-panel__title">{track.title}</div>
+        <div class="music-panel__artist">{track.artist}</div>
+        <div class="music-panel__album">{track.album} · LOOP</div>
+      </div>
+    </div>
+
+    <div class="music-progress">
+      <input type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度" data-music-seek />
+      <div class="music-time-row">
+        <span data-music-current>00:00</span>
+        <span data-music-duration>00:00</span>
+      </div>
+    </div>
+
+    <div class="music-controls">
+      <button class="music-btn" type="button" aria-label="单曲循环" title="单曲循环" data-music-loop>
+        <Icon name="rss" size={14} />
+      </button>
+      <button class="music-btn" type="button" aria-label="上一首（只有一首）" disabled style="opacity:.35">
+        <Icon name="chevron-left" size={15} />
+      </button>
+      <button class="music-btn music-btn--play" type="button" aria-label="播放" data-music-toggle>
+        <Icon name="play" size={17} data-music-icon="play" />
+        <Icon name="pause" size={17} data-music-icon="pause" />
+      </button>
+      <button class="music-btn" type="button" aria-label="下一首（只有一首）" disabled style="opacity:.35">
+        <Icon name="chevron-right" size={15} />
+      </button>
+      <button class="music-btn" type="button" aria-label="静音" data-music-mute>
+        <Icon name="volume" size={14} />
+      </button>
+    </div>
+
+    <div class="music-volume">
+      <Icon name="volume" size={13} />
+      <input type="range" min="0" max="100" value="62" aria-label="音量" data-music-volume />
+    </div>
+
+    <div class="music-loop-note">BGM · {track.title} / 点击播放，循环一整晚</div>
+  </div>
+</section>
+
+<audio
+  id="global-audio"
+  src={track.src}
+  loop
+  preload="metadata"
+  data-track-title={track.title}
+  data-track-artist={track.artist}
+></audio>

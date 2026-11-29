@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { changelog } from '../data/site';
+---
+
+<BaseLayout title="更新日志" description="Felix 站点的版本更新记录。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="CHANGELOG / 版本记录"
+        title="更新日志"
+        ghost="VER"
+        description="记录每一次改版、修复与增加。网站不是一次交付，而是一种长期维护的状态。"
+        meta={[
+          { icon: 'clock', text: `${changelog.length} 个版本` },
+          { icon: 'terminal', text: changelog[0]?.version ?? 'v1.0.0' },
+          { icon: 'rss', text: 'RSS 可订阅' },
+        ]}
+      >
+        <a href="/rss.xml" class="btn btn--small"><Icon name="rss" class="icon" /> RSS</a>
+        <a href="/about/" class="btn btn--small"><Icon name="info" class="icon" /> 关于本站</a>
+      </PageHead>
+
+      <div class="changelog">
+        {changelog.map((item, index) => (
+          <article class="panel changelog__item reveal">
+            <div class="changelog__rail">
+              <span class="changelog__dot"></span>
+              {index < changelog.length - 1 && <span class="changelog__line"></span>}
+            </div>
+            <div class="changelog__body">
+              <div class="changelog__head">
+                <span class="changelog__version">{item.version}</span>
+                <span class="changelog__tag">{item.tag}</span>
+                <span class="changelog__date">{item.date}</span>
+              </div>
+              <h2>{item.title}</h2>
+              <ul>
+                {item.items.map((text) => <li>{text}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .changelog { display: flex; flex-direction: column; gap: 12px; }
+  .changelog__item { display: flex; gap: 14px; padding: 16px 18px; position: relative; overflow: visible; }
+  .changelog__rail { position: relative; width: 14px; flex: 0 0 auto; display: flex; justify-content: center; }
+  .changelog__dot { width: 8px; height: 8px; background: var(--bg); border: 1px solid var(--accent); transform: rotate(45deg); margin-top: 5px; box-shadow: 0 0 10px var(--accent-soft); }
+  .changelog__line { position: absolute; top: 18px; bottom: -28px; width: 1px; background: var(--line); }
+  .changelog__body { min-width: 0; }
+  .changelog__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .changelog__version { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--accent); letter-spacing: .03em; }
+  .changelog__tag { font-family: var(--font-mono); font-size: 13px; letter-spacing: .1em; color: var(--faint); border: 1px solid var(--line); padding: 1px 5px; }
+  .changelog__date { margin-left: auto; font-family: var(--font-mono); font-size: 13px; color: var(--faint); }
+  .changelog__body h2 { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 7px; }
+  .changelog__body ul { margin-top: 7px; display: flex; flex-direction: column; gap: 4px; }
+  .changelog__body li { position: relative; padding-left: 13px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+  .changelog__body li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); font-size: 13px; top: 2px; }
+  @media (max-width: 560px) { .changelog__date { margin-left: 0; width: 100%; } }
+</style>

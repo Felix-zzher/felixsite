@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import { tracks } from '../data/site';
+const track = tracks[0];
+---
+
+<section class="panel panel--hover">
+  <div class="panel__head">
+    <div class="panel__title">
+      <Icon name="music" class="icon" />
+      <strong>音乐</strong>
+    </div>
+    <span class="panel__en">NOW PLAYING</span>
+  </div>
+  <div class="panel__body">
+    <div class="music-widget">
+      <div class="music-widget__top">
+        <img src={track.cover} alt={`${track.title} 封面`} class="music-cover" data-music-cover width="46" height="46" />
+        <div style="min-width:0">
+          <div class="music-widget__title">{track.title}</div>
+          <div class="music-widget__artist">{track.artist}</div>
+          <div class="music-widget__album">{track.album}</div>
+        </div>
+      </div>
+      <div>
+        <div class="music-widget__bar" data-music-bar>
+          <i></i>
+        </div>
+        <div class="music-widget__times">
+          <span data-music-current>00:00</span>
+          <span data-music-duration>00:00</span>
+        </div>
+      </div>
+      <div class="music-widget__controls">
+        <button class="music-btn" type="button" aria-label="打开播放器" data-open-panel="music">
+          <Icon name="list" size={13} />
+        </button>
+        <button class="music-btn music-btn--play" type="button" aria-label="播放" data-music-toggle>
+          <Icon name="play" size={15} data-music-icon="play" />
+          <Icon name="pause" size={15} data-music-icon="pause" />
+        </button>
+        <button class="music-btn" type="button" aria-label="打开播放器" data-open-panel="music">
+          <Icon name="volume" size={13} />
+        </button>
+      </div>
+    </div>
+  </div>
+  <span class="panel__corner"></span>
+</section>

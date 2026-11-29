@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { categories } from '../data/site';
+import { getAllPosts, getCategoryStats, formatDate } from '../lib/posts';
+
+const statList = await getCategoryStats();
+const posts = await getAllPosts();
+const rows = categories.map((cat) => ({
+  ...cat,
+  count: statList.find((item) => item.name === cat.name)?.count ?? 0,
+  latest: posts.filter((post) => post.data.category === cat.name).slice(0, 3),
+}));
+---
+
+<BaseLayout title="分类" description="按主题浏览 Felix 的记录。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="CATEGORIES / 主题索引"
+        title="分类"
+        ghost="CAT"
+        description="把记录按主题归入不同的档案柜。分类不是边界，只是进入的入口。"
+        meta={[
+          { icon: 'folder', text: `${rows.length} 个分类` },
+          { icon: 'article', text: `${posts.length} 篇记录` },
+        ]}
+      >
+        <a href="/posts/" class="btn btn--small"><Icon name="grid" class="icon" /> 全部记录</a>
+        <a href="/tags/" class="btn btn--small"><Icon name="tag" class="icon" /> 按标签</a>
+      </PageHead>
+
+      <div class="category-grid">
+        {rows.map((cat) => (
+          <section class="panel category-card reveal" style={`--cat-color:${cat.color}`}>
+            <div class="category-card__head">
+              <span class="category-card__dot"></span>
+              <div>
+                <h2>{cat.name}</h2>
+                <span class="category-card__en">{cat.en} / {String(cat.count).padStart(2, '0')} ENTRIES</span>
+              </div>
+              <a href={`/posts/?category=${encodeURIComponent(cat.name)}`} class="panel__link">VIEW <Icon name="arrow-right" size={10} /></a>
+            </div>
+            <p class="category-card__desc">{cat.description}</p>
+            <div class="category-card__list">
+              {cat.latest.map((post) => (
+                <a href={`/posts/${post.id}/`} class="category-card__item">
+                  <span class="mono" style="font-size: 13px;color:var(--faint)">{formatDate(post.data.date)}</span>
+                  <span>{post.data.title}</span>
+                </a>
+              ))}
+              {cat.latest.length === 0 && <span class="mono" style="font-size: 13px;color:var(--faint)">暂无记录</span>}
+            </div>
+          </section>
+        ))}
+      </div>
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .category-card { padding: 16px 17px; position: relative; }
+  .category-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--cat-color); opacity: .8; }
+  .category-card__head { display: flex; align-items: center; gap: 10px; }
+  .category-card__dot { width: 8px; height: 8px; background: var(--cat-color); box-shadow: 0 0 12px var(--cat-color); }
+  .category-card__head h2 { font-family: var(--font-display); font-size: 20px; line-height: 1; color: var(--ink-strong); font-weight: 600; }
+  .category-card__en { font-family: var(--font-mono); font-size: 13px; letter-spacing: .12em; color: var(--faint); display: block; margin-top: 3px; }
+  .category-card__head .panel__link { margin-left: auto; }
+  .category-card__desc { margin-top: 9px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+  .category-card__list { margin-top: 10px; border-top: 1px solid var(--line); }
+  .category-card__item { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); font-size: 13px; color: var(--ink); }
+  .category-card__item:last-child { border-bottom: 0; }
+  .category-card__item:hover { color: var(--accent); }
+  @media (max-width: 720px) { .category-grid { grid-template-columns: 1fr; } }
+</style>

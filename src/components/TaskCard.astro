@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+
+const tasks = [
+  { label: '个人主页重构', value: 88 },
+  { label: '论文阅读计划', value: 62 },
+  { label: '数据工作流整理', value: 46 },
+];
+---
+
+<section class="panel panel--hover">
+  <div class="panel__head">
+    <div class="panel__title">
+      <Icon name="target" class="icon" />
+      <strong>进行中</strong>
+    </div>
+    <span class="panel__en">IN PROGRESS</span>
+  </div>
+  <div class="panel__body">
+    {tasks.map((task) => (
+      <div class="task">
+        <div class="task__top">
+          <span>{task.label}</span>
+          <span>{task.value}%</span>
+        </div>
+        <div class="task__bar"><i style={`width:${task.value}%`}></i></div>
+      </div>
+    ))}
+    <div class="mono" style="font-size: 13px;color:var(--faint);letter-spacing:.08em;margin-top:10px;display:flex;justify-content:space-between">
+      <span>GAP YEAR</span>
+      <span data-uptime-label>DAY ---</span>
+    </div>
+  </div>
+  <span class="panel__corner"></span>
+</section>

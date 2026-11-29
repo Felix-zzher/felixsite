@@ -1,0 +1,36 @@
+---
+interface Props {
+  total: number;
+  pageSize?: number;
+  label?: string;
+}
+
+const { total, pageSize = 6, label = 'PAGE' } = Astro.props;
+const pages = Math.max(1, Math.ceil(total / pageSize));
+---
+
+<div
+  class="pagination"
+  data-pagination
+  data-page-size={pageSize}
+  data-total={total}
+  aria-label="分页"
+>
+  <button class="page-btn" type="button" data-page-prev aria-label="上一页">
+    ‹
+  </button>
+  {Array.from({ length: pages }, (_, i) => (
+    <button
+      class:list={['page-btn', { 'is-active': i === 0 }]}
+      type="button"
+      data-page={i + 1}
+      aria-label={`第 ${i + 1} 页`}
+    >
+      {i + 1}
+    </button>
+  ))}
+  <button class="page-btn" type="button" data-page-next aria-label="下一页">
+    ›
+  </button>
+  <span class="page-info">{label} 01 / {String(pages).padStart(2, '0')}</span>
+</div>

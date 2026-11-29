@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { getAllPosts, getCategoryStats, getTagStats, wordCount } from '../lib/posts';
+import { categoryMeta, siteStats, meta } from '../data/site';
+
+const posts = await getAllPosts();
+const cats = await getCategoryStats();
+const tags = await getTagStats();
+const words = posts.reduce((sum, post) => sum + wordCount(post), 0);
+const maxCat = Math.max(...cats.map((c) => c.count), 1);
+const maxTag = Math.max(...tags.map((t) => t.count), 1);
+
+const months = Array.from({ length: 8 }, (_, i) => {
+  const d = new Date();
+  d.setMonth(d.getMonth() - (7 - i), 1);
+  const count = posts.filter((p) => p.data.date.getFullYear() === d.getFullYear() && p.data.date.getMonth() === d.getMonth()).length;
+  return { label: `${d.getMonth() + 1}月`, count };
+});
+const maxMonth = Math.max(...months.map((m) => m.count), 1);
+
+// 写作热力图：最近 18 周，按真实发布日期着色
+const postDayMap = new Map<string, number>();
+for (const post of posts) {
+  const d = post.data.date;
+  const key = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  postDayMap.set(key, (postDayMap.get(key) ?? 0) + 1);
+}
+const today = new Date();
+const heatCells = Array.from({ length: 18 * 7 }, (_, i) => {
+  const d = new Date(today);
+  d.setDate(today.getDate() - (18 * 7 - 1 - i));
+  const key = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  return { key, level: Math.min(4, postDayMap.get(key) ?? 0) };
+});
+---
+
+<BaseLayout title="站点统计" description="Felix 站点的记录、分类、标签与写作数据。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="ANALYTICS / 数据面板"
+        title="站点统计"
+        ghost="SYS"
+        description="把站点当成一个小系统来观察：写了多少、写了什么、什么时候写。数据来自本地内容，不使用第三方追踪。"
+        meta={[
+          { icon: 'chart', text: `${posts.length} 篇记录` },
+          { icon: 'terminal', text: `${words.toLocaleString('en-US')} 字` },
+          { icon: 'shield', text: '无第三方统计' },
+        ]}
+      >
+        <a href="/posts/" class="btn btn--small"><Icon name="article" class="icon" /> 查看金属光年</a>
+        <a href="/rss.xml" class="btn btn--small"><Icon name="rss" class="icon" /> RSS</a>
+      </PageHead>
+
+      <div class="stat-cards">
+        <div class="panel stat-card reveal">
+          <div class="stat-card__num">{String(posts.length).padStart(2, '0')}<small>篇</small></div>
+          <div class="stat-card__label">POSTS / 篇目</div>
+          <Icon name="article" size={20} class="stat-card__spark" />
+        </div>
+        <div class="panel stat-card reveal">
+          <div class="stat-card__num">{words.toLocaleString('en-US')}<small>字</small></div>
+          <div class="stat-card__label">WORDS / 总字数</div>
+          <Icon name="terminal" size={20} class="stat-card__spark" />
+        </div>
+        <div class="panel stat-card reveal">
+          <div class="stat-card__num">{String(tags.length).padStart(2, '0')}<small>个</small></div>
+          <div class="stat-card__label">TAGS / 标签</div>
+          <Icon name="tag" size={20} class="stat-card__spark" />
+        </div>
+        <div class="panel stat-card reveal">
+          <div class="stat-card__num">{String(cats.length).padStart(2, '0')}<small>类</small></div>
+          <div class="stat-card__label">CATEGORIES / 分类</div>
+          <Icon name="folder" size={20} class="stat-card__spark" />
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <section class="panel reveal">
+          <div class="panel__head">
+            <div class="panel__title"><Icon name="chart" class="icon" /><strong>分类分布</strong></div>
+            <span class="panel__en">BY CATEGORY</span>
+          </div>
+          <div class="panel__body">
+            <div class="bar-chart">
+              {cats.map((cat) => {
+                const metaCat = categoryMeta(cat.name);
+                return (
+                  <div class="bar-row">
+                    <span class="bar-row__label">{cat.name}</span>
+                    <span class="bar-row__track">
+                      <span class="bar-row__fill" style={`width:${(cat.count / maxCat) * 100}%;--bar-color:${metaCat.color}`}></span>
+                    </span>
+                    <span class="bar-row__num">{String(cat.count).padStart(2, '0')}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="panel__head">
+            <div class="panel__title"><Icon name="calendar" class="icon" /><strong>月度节奏</strong></div>
+            <span class="panel__en">LAST 8 MONTHS</span>
+          </div>
+          <div class="panel__body">
+            <div class="month-chart">
+              {months.map((month) => (
+                <div class="month-col">
+                  <span class="month-col__num">{month.count}</span>
+                  <div class="month-col__track">
+                    <i style={`height:${Math.max(4, (month.count / maxMonth) * 100)}%`}></i>
+                  </div>
+                  <span class="month-col__label">{month.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="panel__head">
+            <div class="panel__title"><Icon name="grid" class="icon" /><strong>写作热力</strong></div>
+            <span class="panel__en">18 WEEKS</span>
+          </div>
+          <div class="panel__body">
+            <div class="heatmap" style="grid-template-columns:repeat(18,1fr)">
+              {heatCells.map((cell) => <span data-level={cell.level} title={`${cell.key} · ${cell.level} 篇`}></span>)}
+            </div>
+            <div class="heat-legend">
+              <span>少</span>
+              <span data-level="0"></span><span data-level="1"></span><span data-level="2"></span><span data-level="3"></span><span data-level="4"></span>
+              <span>多</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="panel__head">
+            <div class="panel__title"><Icon name="tag" class="icon" /><strong>常用标签</strong></div>
+            <span class="panel__en">TOP TAGS</span>
+          </div>
+          <div class="panel__body">
+            <div class="bar-chart">
+              {tags.slice(0, 8).map((tag) => (
+                <div class="bar-row">
+                  <span class="bar-row__label">#{tag.name}</span>
+                  <span class="bar-row__track">
+                    <span class="bar-row__fill" style={`width:${(tag.count / maxTag) * 100}%`}></span>
+                  </span>
+                  <span class="bar-row__num">{String(tag.count).padStart(2, '0')}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel reveal">
+        <div class="panel__head">
+          <div class="panel__title"><Icon name="info" class="icon" /><strong>数据说明</strong></div>
+          <span class="panel__en">NOTE</span>
+        </div>
+        <div class="panel__body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+          <div class="analytics-note">
+            <span>总浏览</span>
+            <strong>{siteStats.views.toLocaleString('en-US')}</strong>
+            <small>静态占位，可接 Umami / Plausible</small>
+          </div>
+          <div class="analytics-note">
+            <span>累计访客</span>
+            <strong>{siteStats.visitors.toLocaleString('en-US')}</strong>
+            <small>不使用 Cookie 的统计方案更合适</small>
+          </div>
+          <div class="analytics-note">
+            <span>运行起始</span>
+            <strong>{meta.since}</strong>
+            <small>从第一版主页上线开始计算</small>
+          </div>
+        </div>
+      </section>
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .month-chart { display: flex; align-items: flex-end; gap: 8px; height: 130px; padding-top: 8px; }
+  .month-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; gap: 4px; }
+  .month-col__num { font-family: var(--font-mono); font-size: 13px; color: var(--faint); }
+  .month-col__track { flex: 1; width: 100%; display: flex; align-items: flex-end; background: color-mix(in srgb, var(--ink) 2%, transparent); border-bottom: 1px solid var(--line); }
+  .month-col__track i { display: block; width: 100%; background: var(--accent); opacity: .7; }
+  .month-col__label { font-family: var(--font-mono); font-size: 13px; color: var(--faint); }
+  .heat-legend { display: flex; align-items: center; gap: 4px; margin-top: 9px; justify-content: flex-end; font-family: var(--font-mono); font-size: 13px; color: var(--faint); }
+  .heat-legend span[data-level] { width: 10px; height: 10px; background: var(--line); }
+  .heat-legend span[data-level="1"] { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+  .heat-legend span[data-level="2"] { background: color-mix(in srgb, var(--accent) 46%, transparent); }
+  .heat-legend span[data-level="3"] { background: color-mix(in srgb, var(--accent) 70%, transparent); }
+  .heat-legend span[data-level="4"] { background: var(--accent); }
+  .analytics-note { border: 1px solid var(--line); padding: 11px; background: color-mix(in srgb, var(--ink) 1.5%, transparent); }
+  .analytics-note span { display: block; font-family: var(--font-mono); font-size: 13px; letter-spacing: .12em; color: var(--faint); }
+  .analytics-note strong { display: block; font-family: var(--font-display); font-size: 19px; color: var(--ink); margin-top: 3px; font-weight: 600; }
+  .analytics-note small { display: block; font-size: 13px; color: var(--faint); margin-top: 3px; line-height: 1.5; }
+  @media (max-width: 760px) {
+    .analytics-grid { grid-template-columns: 1fr; }
+    .panel__body[style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr !important; }
+  }
+</style>

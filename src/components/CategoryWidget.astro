@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { categoryMeta } from '../data/site';
+import { getCategoryStats } from '../lib/posts';
+
+const stats = await getCategoryStats();
+---
+
+<section class="panel panel--hover">
+  <div class="panel__head">
+    <div class="panel__title">
+      <Icon name="folder" class="icon" />
+      <strong>分类</strong>
+    </div>
+    <a href="/categories/" class="panel__link">ALL <Icon name="arrow-right" size={10} /></a>
+  </div>
+  <div class="panel__body" style="padding-top:7px;padding-bottom:9px">
+    <div class="cat-list">
+      {stats.map((item) => {
+        const cat = categoryMeta(item.name);
+        return (
+          <a href={`/posts/?category=${encodeURIComponent(item.name)}`} class="cat-row" style={`--cat-color:${cat.color}`}>
+            <span class="cat-row__left">
+              <i class="cat-row__dot"></i>
+              <span>{item.name}</span>
+              <span class="cat-row__en">{cat.en}</span>
+            </span>
+            <span class="cat-row__count">{String(item.count).padStart(2, '0')}</span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+  <span class="panel__corner"></span>
+</section>

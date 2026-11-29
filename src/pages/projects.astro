@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { projects } from '../data/site';
+---
+
+<BaseLayout title="项目" description="Felix 的项目与作品档案。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="PROJECTS / 项目档案"
+        title="项目"
+        ghost="PRJ"
+        description="从问题出发做出来的东西。有的已经上线，有的还在迭代，有的只是原型，但它们都真实运行过。"
+        meta={[
+          { icon: 'code', text: `${projects.length} 个项目` },
+          { icon: 'database', text: '数据 / Agent / 可视化' },
+          { icon: 'clock', text: '持续整理中' },
+        ]}
+      >
+        <a href="/about/" class="btn btn--small"><Icon name="user" class="icon" /> 关于我</a>
+        <a href="/posts/" class="btn btn--small"><Icon name="article" class="icon" /> 相关记录</a>
+      </PageHead>
+
+      <div class="project-grid">
+        {projects.map((project) => (
+          <article class="panel project-card reveal">
+            <div class="project-card__cover">
+              <img src={project.cover} alt={project.title} loading="lazy" decoding="async" />
+              <span class="project-card__code">{project.code}</span>
+              <span class="project-card__status">{project.status}</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__head">
+                <div>
+                  <h2>{project.title}</h2>
+                  <span class="project-card__en">{project.en} / {project.category}</span>
+                </div>
+                <span class="mono" style="font-size: 13px;color:var(--faint)">{project.year}</span>
+              </div>
+              <p>{project.description}</p>
+              <div class="post-card__tags" style="margin-top:10px">
+                {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+              </div>
+              <div class="project-card__actions">
+                {project.link && project.link !== '#' ? (
+                  <a href={project.link} target="_blank" rel="noopener" class="btn btn--small"><Icon name="external" class="icon" /> 访问项目</a>
+                ) : (
+                  <span class="btn btn--small" style="opacity:.5;cursor:not-allowed"><Icon name="clock" class="icon" /> 案例待补</span>
+                )}
+                {project.repo && project.repo !== '#' ? (
+                  <a href={project.repo} target="_blank" rel="noopener" class="btn btn--small"><Icon name="github" class="icon" /> 源码</a>
+                ) : (
+                  <span class="mono" style="font-size: 13px;color:var(--faint)">REPO / PRIVATE</span>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .project-card { overflow: hidden; }
+  .project-card__cover { position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--panel-2); }
+  .project-card__cover img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .project-card:hover .project-card__cover img { transform: scale(1.04); }
+  .project-card__cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,.55)); }
+  .project-card__code { position: absolute; left: 10px; top: 10px; z-index: 2; font-family: var(--font-mono); font-size: 13px; letter-spacing: .12em; color: var(--accent); background: rgba(5,7,8,.7); border: 1px solid var(--accent-line); padding: 3px 6px; }
+  .project-card__status { position: absolute; right: 10px; bottom: 10px; z-index: 2; font-family: var(--font-mono); font-size: 13px; letter-spacing: .1em; color: #fff; }
+  .project-card__body { padding: 15px 16px 16px; }
+  .project-card__head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .project-card__head h2 { font-family: var(--font-display); font-size: 21px; line-height: 1.1; color: var(--ink-strong); font-weight: 600; }
+  .project-card__en { display: block; font-family: var(--font-mono); font-size: 13px; letter-spacing: .12em; color: var(--faint); margin-top: 3px; }
+  .project-card__body p { font-size: 13px; line-height: 1.75; color: var(--muted); margin-top: 9px; }
+  .project-card__actions { display: flex; align-items: center; gap: 8px; margin-top: 13px; flex-wrap: wrap; }
+  @media (max-width: 760px) { .project-grid { grid-template-columns: 1fr; } }
+</style>

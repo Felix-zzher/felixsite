@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+import { meta, nav, assets, socials } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+function active(href: string) {
+  const base = href.replace(/\/+$/, '') || '/';
+  if (base === '/') return path === '/';
+  return path === base || path.startsWith(base + '/');
+}
+---
+
+<div class="drawer-overlay" data-drawer-overlay></div>
+<aside class="drawer" id="nav-drawer" aria-label="移动端菜单" aria-hidden="true">
+  <div class="drawer__head">
+    <div class="drawer__brand">
+      <img src={assets.avatar} alt="" width="40" height="40" />
+      <div>
+        <strong>{meta.shortName} / 罗德岛档案</strong>
+        <span>PERSONAL ARCHIVE</span>
+      </div>
+    </div>
+    <button class="icon-btn" type="button" aria-label="关闭菜单" data-drawer-close>
+      <Icon name="close" class="icon" />
+    </button>
+  </div>
+
+  <div class="drawer__body">
+    <div class="drawer__section">
+      <div class="drawer__section-title">NAVIGATION / 导航</div>
+      {nav.map((item) => (
+        <div>
+          {item.href ? (
+            <a href={item.href} class:list={['drawer-nav__item', { 'is-active': active(item.href) }]}>
+              <Icon name={item.icon} class="icon" />
+              <span>{item.label}</span>
+              <span class="mono" style="margin-left:auto;font-size: 13px;color:var(--faint)">{item.en}</span>
+            </a>
+          ) : (
+            <div class="drawer-nav__item" style="color:var(--ink);font-weight:600">
+              <Icon name={item.icon} class="icon" />
+              <span>{item.label}</span>
+              <span class="mono" style="margin-left:auto;font-size: 13px;color:var(--faint)">{item.en}</span>
+            </div>
+          )}
+          {item.children && (
+            <div class="drawer-sub">
+              {item.children.map((child) => (
+                <a href={child.href} class:list={{ 'is-active': active(child.href) }}>{child.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="drawer__section">
+      <div class="drawer__section-title">QUICK ACCESS / 快捷</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <button type="button" class="btn btn--small" data-open-panel="search">
+          <Icon name="search" class="icon" /> 搜索
+        </button>
+        <button type="button" class="btn btn--small" data-open-panel="music">
+          <Icon name="music" class="icon" /> 音乐
+        </button>
+        <button type="button" class="btn btn--small" data-open-panel="settings">
+          <Icon name="palette" class="icon" /> 外观
+        </button>
+        <a href="/rss.xml" class="btn btn--small">
+          <Icon name="rss" class="icon" /> RSS
+        </a>
+      </div>
+    </div>
+
+    <div class="drawer__section" style="border-bottom:0">
+      <div class="drawer__section-title">CONTACT / 联系</div>
+      <div style="font-size: 13px;color:var(--muted);line-height:1.9">
+        <div>{meta.email}</div>
+        <div>WeChat: {meta.wechat}</div>
+        <div>UTC+08:00 / ONLINE</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer__footer">
+    {socials.map((social) =>
+      social.href ? (
+        <a href={social.href} target={social.href.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={social.label}>
+          <Icon name={social.icon} size={15} />
+        </a>
+      ) : (
+        <button type="button" aria-label={`复制 ${social.label}`} data-copy={social.copy}>
+          <Icon name={social.icon} size={15} />
+        </button>
+      ),
+    )}
+  </div>
+</aside>

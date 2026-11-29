@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogShell from '../../components/BlogShell.astro';
+import PageHead from '../../components/PageHead.astro';
+import CategoryBar from '../../components/CategoryBar.astro';
+import PostCard from '../../components/PostCard.astro';
+import Pagination from '../../components/Pagination.astro';
+import Icon from '../../components/Icon.astro';
+import { getAllPosts, formatDate } from '../../lib/posts';
+
+const posts = await getAllPosts();
+const latest = posts[0]?.data.date;
+---
+
+<BaseLayout title="金属光年" description="Felix 的全部记录：数据、代码、设计、影像与明日方舟。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="ARCHIVE / 全部记录"
+        title="金属光年"
+        ghost="LOG"
+        description="把零散的想法整理成可以回看的档案。按分类筛选，或在归档页按时间浏览。"
+        meta={[
+          { icon: 'article', text: `${posts.length} 篇记录` },
+          { icon: 'clock', text: latest ? `最近更新 ${formatDate(latest)}` : '等待第一篇' },
+          { icon: 'rss', text: 'RSS 可订阅' },
+        ]}
+      >
+        <a href="/archive/" class="btn btn--small"><Icon name="archive" class="icon" /> 时间归档</a>
+        <a href="/rss.xml" class="btn btn--small"><Icon name="rss" class="icon" /> RSS</a>
+        <div style="display:flex;gap:4px;margin-left:auto">
+          <button class="page-btn is-active" type="button" data-view="grid" aria-label="网格视图"><Icon name="grid" size={12} /></button>
+          <button class="page-btn" type="button" data-view="list" aria-label="列表视图"><Icon name="list" size={12} /></button>
+        </div>
+      </PageHead>
+
+      <CategoryBar />
+
+      <div id="post-list" class="post-list post-list--grid">
+        {posts.map((post, index) => (
+          <PostCard post={post} index={index} grid revealDelay={index * 0.03} />
+        ))}
+      </div>
+
+      <Pagination total={posts.length} pageSize={6} label="PAGE" />
+    </BlogShell>
+  </div>
+</BaseLayout>

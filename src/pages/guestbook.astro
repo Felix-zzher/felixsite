@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { meta } from '../data/site';
+
+const seeds = [
+  { name: '墨鸢', date: '2026.11.20', text: '新的首屏很有泰拉的感觉，祝长期更新。' },
+  { name: '雪', date: '2026.11.18', text: '三栏布局在窄屏上的处理很舒服，音乐也选得好。' },
+  { name: '匿名访客', date: '2026.11.16', text: '在搜索里输入「方舟」找到了那篇审美笔记，写得很好。' },
+];
+---
+
+<BaseLayout title="留言板" description="给 Felix 留言。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="GUESTBOOK / 留言板"
+        title="留言板"
+        ghost="MSG"
+        description="不用登录，也不用想好开场白。留下一点痕迹，我大概率会看到。"
+        meta={[
+          { icon: 'message', text: '本地演示留言' },
+          { icon: 'shield', text: '不会上传到服务器' },
+          { icon: 'mail', text: meta.email },
+        ]}
+      >
+        <a href={`mailto:${meta.email}`} class="btn btn--small"><Icon name="mail" class="icon" /> 发邮件</a>
+        <a href="/chat/" class="btn btn--small"><Icon name="chat" class="icon" /> 去咖啡厅</a>
+      </PageHead>
+
+      <div class="guestbook-grid">
+        <section class="panel reveal">
+          <div class="panel__head">
+            <div class="panel__title"><Icon name="send" class="icon" /><strong>写留言</strong></div>
+            <span class="panel__en">COMPOSE</span>
+          </div>
+          <div class="panel__body">
+            <form data-guestbook-form>
+              <div class="form-grid">
+                <div class="form-field form-field--full">
+                  <label for="guest-name">你的名字</label>
+                  <input id="guest-name" name="name" type="text" placeholder="怎么称呼你？" maxlength="24" autocomplete="nickname" />
+                </div>
+                <div class="form-field form-field--full">
+                  <label for="guest-message">留言内容</label>
+                  <textarea id="guest-message" name="message" placeholder="想说的话…" maxlength="400" required style="min-height:120px"></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn--primary"><Icon name="send" class="icon" /> 留下这句话</button>
+                <span class="form-note">本地保存 · 清除浏览器数据会消失</span>
+              </div>
+            </form>
+            <p class="form-note" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+              想接入真实后端？推荐 <a href="https://waline.js.org/" target="_blank" rel="noopener" style="color:var(--accent)">Waline</a>
+              或 <a href="https://giscus.app/" target="_blank" rel="noopener" style="color:var(--accent)">Giscus</a>，
+              替换本页表单即可。
+            </p>
+          </div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="panel__head">
+            <div class="panel__title"><Icon name="message" class="icon" /><strong>最近留言</strong></div>
+            <span class="panel__en">{String(seeds.length).padStart(2, '0')} MESSAGES</span>
+          </div>
+          <div class="panel__body">
+            <div class="guest-list" data-guestbook-list>
+              {seeds.map((seed) => (
+                <div class="guest-item">
+                  <div class="guest-item__avatar">{seed.name.slice(0, 1).toUpperCase()}</div>
+                  <div>
+                    <div class="guest-item__head">
+                      <span class="guest-item__name">{seed.name}</span>
+                      <span class="guest-item__date">{seed.date}</span>
+                    </div>
+                    <div class="guest-item__text">{seed.text}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .guestbook-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 12px; align-items: start; }
+  @media (max-width: 860px) { .guestbook-grid { grid-template-columns: 1fr; } }
+</style>

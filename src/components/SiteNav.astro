@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+import { meta, nav, assets } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+function isActive(item: (typeof nav)[number]) {
+  if (!item.activePaths) return false;
+  return item.activePaths.some((p) => {
+    const base = p.replace(/\/+$/, '') || '/';
+    if (base === '/') return path === '/';
+    return path === base || path.startsWith(base + '/');
+  });
+}
+---
+
+<header class="site-nav" id="site-nav">
+  <div class="site-nav__bar">
+    <a href="/" class="nav-brand" aria-label={`${meta.name} 首页`}>
+      <img src={assets.avatar} alt="" class="nav-brand__avatar" width="38" height="38" />
+      <span class="nav-brand__text">
+        <span class="nav-brand__name">{meta.shortName}<span class="nav-brand__suffix"> / 罗德岛档案</span></span>
+        <span class="nav-brand__id">{meta.sys} · ARCHIVE</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      {nav.map((item) => (
+        <div class:list={['nav-item', { 'has-menu': !!item.children, 'is-active': isActive(item) }]} data-nav-item>
+          {item.children ? (
+            <button
+              type="button"
+              class:list={['nav-link', { 'is-active': isActive(item) }]}
+              aria-expanded="false"
+              aria-haspopup="true"
+              data-nav-trigger
+            >
+              <Icon name={item.icon} class="nav-link__icon" />
+              <span class="nav-link__text">
+                <span class="nav-link__zh">{item.label}</span>
+                <span class="nav-link__en">{item.en}</span>
+              </span>
+              <Icon name="chevron-down" class="nav-link__caret" />
+            </button>
+          ) : (
+            <a href={item.href} class:list={['nav-link', { 'is-active': isActive(item) }]}>
+              <Icon name={item.icon} class="nav-link__icon" />
+              <span class="nav-link__text">
+                <span class="nav-link__zh">{item.label}</span>
+                <span class="nav-link__en">{item.en}</span>
+              </span>
+            </a>
+          )}
+
+          {item.children && (
+            <div class="nav-menu" data-nav-menu role="menu">
+              {item.children.map((child) => (
+                <a
+                  href={child.href}
+                  class:list={[
+                    'nav-menu__item',
+                    {
+                      'is-active':
+                        path === (child.href.replace(/\/+$/, '') || '/') ||
+                        path.startsWith(child.href.replace(/\/+$/, '') + '/'),
+                    },
+                  ]}
+                  role="menuitem"
+                >
+                  <Icon name={child.icon ?? 'dot'} class="icon" />
+                  <span class="nav-menu__label">
+                    <span class="nav-menu__zh">{child.label}</span>
+                    {child.en && <span class="nav-menu__en">{child.en}</span>}
+                  </span>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" type="button" aria-label="搜索" title="搜索 (Ctrl + K)" data-open-panel="search">
+        <Icon name="search" class="icon" />
+      </button>
+      <button class="icon-btn" type="button" aria-label="音乐" title="音乐播放器" data-open-panel="music" id="nav-music-btn">
+        <Icon name="music" class="icon" />
+        <span class="icon-btn__dot"></span>
+      </button>
+      <button class="icon-btn" type="button" aria-label="外观设置" title="外观设置" data-open-panel="settings">
+        <Icon name="palette" class="icon" />
+      </button>
+      <button class="icon-btn" type="button" aria-label="切换主题" title="切换明暗主题" data-theme-toggle>
+        <Icon name="moon" class="icon" data-theme-icon="dark" />
+        <Icon name="sun" class="icon" data-theme-icon="light" />
+      </button>
+      <button class="icon-btn nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" data-drawer-open>
+        <Icon name="menu" class="icon" />
+      </button>
+    </div>
+
+    <div class="nav-progress" id="nav-progress"></div>
+  </div>
+</header>

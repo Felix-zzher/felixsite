@@ -1,0 +1,92 @@
+---
+import Icon from './Icon.astro';
+import { meta, assets } from '../data/site';
+---
+
+<section class="hero" id="hero" aria-label="站点首屏">
+  <div class="hero__bg" style={`--hero-bg:url('${assets.heroBackdrop}')`}></div>
+
+  <div
+    class="hero__panel hero__panel--top"
+    style={`background-image:url('${assets.heroPanelTop}')`}
+    aria-hidden="true"
+  ></div>
+  <div
+    class="hero__panel hero__panel--bottom"
+    style={`background-image:url('${assets.heroPanelBottom}')`}
+    aria-hidden="true"
+  ></div>
+
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__scan" aria-hidden="true"></div>
+
+  <span class="hero__panel-label hero__panel-label--top" aria-hidden="true">
+    SECTOR 07 / WASTELAND — ARCHIVE IMAGE 02
+  </span>
+  <span class="hero__panel-label hero__panel-label--bottom" aria-hidden="true">
+    RHODES ISLAND MOBILE PLATFORM — NIGHT SHIFT
+  </span>
+
+  <div class="hero__words" aria-hidden="true">
+    <span>ARK</span>
+    <span class="hero__word--fill">NIGHTS</span>
+  </div>
+
+  <img
+    class="hero__character hero__character--left"
+    src={assets.heroTheresa}
+    alt=""
+    aria-hidden="true"
+    loading="eager"
+    decoding="async"
+  />
+  <img
+    class="hero__character hero__character--right"
+    src={assets.heroCharacterAlt}
+    alt=""
+    aria-hidden="true"
+    loading="eager"
+    decoding="async"
+  />
+  <img
+    class="hero__character"
+    src={assets.heroCharacter}
+    alt="阿米娅立绘"
+    loading="eager"
+    decoding="async"
+    fetchpriority="high"
+  />
+
+  <div class="hero__copy">
+    <div class="hero__eyebrow">RHODES ISLAND // PERSONAL ARCHIVE</div>
+    <h1 class="hero__title">
+      FELIX<br /><em>VAUCLAIRE</em>
+    </h1>
+    <p class="hero__subtitle">博士 / 数据、设计与写作</p>
+    <p class="hero__tagline">“{meta.tagline}”</p>
+
+    <div class="hero__actions">
+      <a href="#main-grid" class="btn btn--primary">
+        <Icon name="terminal" class="icon" /> 进入档案
+      </a>
+      <a href="/about/" class="btn btn--ghost">
+        <Icon name="user" class="icon" /> 关于我
+      </a>
+    </div>
+  </div>
+
+  <div class="hero__hud" aria-hidden="true">
+    <span>RHODES ISLAND // ARCHIVE</span>
+    <span>LOCAL TIME +08:00</span>
+    <span>PERSONAL LOG / 2026</span>
+    <span>SIGNAL STABLE</span>
+  </div>
+
+  <span class="hero__corner hero__corner--tl" aria-hidden="true"></span>
+  <span class="hero__corner hero__corner--br" aria-hidden="true"></span>
+
+  <a href="#main-grid" class="hero__scroll" aria-label="向下滚动到正文">
+    <span>SCROLL / 向下</span>
+    <span class="hero__scroll-line"></span>
+  </a>
+</section>

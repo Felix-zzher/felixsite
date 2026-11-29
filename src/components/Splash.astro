@@ -1,0 +1,37 @@
+---
+// 开屏动画只依赖内联脚本，不需要额外数据
+---
+
+<div class="splash" data-splash aria-hidden="true">
+  <div class="splash__logo"><span>R</span></div>
+  <div class="splash__title">RHODES ISLAND / ARCHIVE BOOTING</div>
+  <div class="splash__bar"><i></i></div>
+</div>
+
+<noscript>
+  <style>
+    .splash { display: none !important; }
+  </style>
+</noscript>
+
+<script is:inline>
+  (() => {
+    const splash = document.querySelector('[data-splash]');
+    if (!splash) return;
+    let seen = false;
+    try { seen = sessionStorage.getItem('felix-splash-seen') === '1'; } catch {}
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (seen || reduce) {
+      splash.classList.add('is-done');
+      return;
+    }
+    document.body.classList.add('is-locked');
+    const finish = () => {
+      splash.classList.add('is-done');
+      document.body.classList.remove('is-locked');
+      try { sessionStorage.setItem('felix-splash-seen', '1'); } catch {}
+    };
+    window.setTimeout(finish, 1050);
+    splash.addEventListener('click', finish);
+  })();
+</script>

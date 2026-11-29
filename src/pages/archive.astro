@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { getArchiveGroups, formatDate } from '../lib/posts';
+import { categoryMeta } from '../data/site';
+
+const groups = await getArchiveGroups();
+const total = groups.reduce((sum, group) => sum + group.posts.length, 0);
+---
+
+<BaseLayout title="归档" description="按年份浏览 Felix 的全部记录。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="TIMELINE / 时间归档"
+        title="归档"
+        ghost="ARC"
+        description="所有记录按年份排列。时间会筛选记忆，但档案不会。"
+        meta={[
+          { icon: 'archive', text: `${total} 篇记录` },
+          { icon: 'calendar', text: `${groups.length} 个年份` },
+          { icon: 'clock', text: '持续更新' },
+        ]}
+      >
+        <a href="/posts/" class="btn btn--small"><Icon name="grid" class="icon" /> 金属光年</a>
+        <a href="/categories/" class="btn btn--small"><Icon name="folder" class="icon" /> 按分类</a>
+        <a href="/tags/" class="btn btn--small"><Icon name="tag" class="icon" /> 按标签</a>
+      </PageHead>
+
+      {groups.map((group) => (
+        <section class="archive-year reveal">
+          <div class="archive-year__head">
+            <span class="archive-year__num">{group.year}</span>
+            <span class="archive-year__count">{String(group.posts.length).padStart(2, '0')} ENTRIES</span>
+            <span class="archive-year__line"></span>
+            <span class="mono" style="font-size: 13px;letter-spacing:.12em;color:var(--faint)">YEAR / {group.year}</span>
+          </div>
+          <div class="archive-list">
+            {group.posts.map((post) => {
+              const cat = categoryMeta(post.data.category);
+              return (
+                <a
+                  href={`/posts/${post.id}/`}
+                  class="archive-item"
+                  style={`--cat-color:${cat.color}`}
+                  data-category={post.data.category}
+                >
+                  <span class="archive-item__date">{formatDate(post.data.date)}</span>
+                  <span class="archive-item__dot"></span>
+                  <span class="archive-item__main">
+                    <span class="archive-item__cat">{post.data.category}</span>
+                    <span class="archive-item__title">{post.data.title}</span>
+                  </span>
+                  <span class="archive-item__tags">
+                    {post.data.tags.slice(0, 3).map((tag) => `#${tag}`).join(' ')}
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </BlogShell>
+  </div>
+</BaseLayout>

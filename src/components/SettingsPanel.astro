@@ -1,0 +1,69 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section class="float-panel" id="settings-panel" aria-label="外观设置" aria-hidden="true">
+  <div class="float-panel__head">
+    <span class="float-panel__title">DISPLAY / 外观设置</span>
+    <button class="float-panel__close" type="button" aria-label="关闭设置" data-close-panel>
+      <Icon name="close" size={13} />
+    </button>
+  </div>
+  <div class="settings-body">
+    <div class="settings-group">
+      <div class="settings-label"><span>COLOR SCHEME / 主题</span><span>默认深色</span></div>
+      <div class="seg" data-setting="theme">
+        <button type="button" data-value="dark" class="is-active">深色</button>
+        <button type="button" data-value="light">浅色</button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-label"><span>ACCENT / 强调色</span><span>RHODES</span></div>
+      <div class="swatches" data-setting="accent">
+        <button type="button" class="swatch is-active" data-value="amber" aria-label="琥珀黄" style="--sw:#f5c451"><span></span></button>
+        <button type="button" class="swatch" data-value="blue" aria-label="罗德岛蓝" style="--sw:#6fc3d9"><span></span></button>
+        <button type="button" class="swatch" data-value="red" aria-label="危险红" style="--sw:#e4573f"><span></span></button>
+        <button type="button" class="swatch" data-value="green" aria-label="医疗绿" style="--sw:#7bd6a4"><span></span></button>
+        <button type="button" class="swatch" data-value="violet" aria-label="术师紫" style="--sw:#a88bff"><span></span></button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-label"><span>CARD STYLE / 卡片装饰</span><span>SOFT</span></div>
+      <div class="seg" data-setting="cards">
+        <button type="button" data-value="soft" class="is-active">柔和</button>
+        <button type="button" data-value="flat">扁平</button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-label"><span>MOTION / 动效</span><span>可关闭</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size: 13px;color:var(--muted)">页面入场与悬停动画</span>
+        <button type="button" class="setting-toggle is-on" data-setting="motion" aria-label="切换动效"></button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-label"><span>PARTICLES / 粒子背景</span><span>LOW</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size: 13px;color:var(--muted)">漂浮的尘埃与微光</span>
+        <button type="button" class="setting-toggle is-on" data-setting="particles" aria-label="切换粒子"></button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-label"><span>WALLPAPER / 背景</span><span>FIXED</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size: 13px;color:var(--muted)">显示全屏插画背景</span>
+        <button type="button" class="setting-toggle is-on" data-setting="wallpaper" aria-label="切换背景"></button>
+      </div>
+    </div>
+
+    <div class="settings-note">
+      设置会保存在浏览器本地。若出现显示异常，可点击
+      <button type="button" data-settings-reset style="color:var(--accent);background:none;border:0;padding:0;font-size:inherit">恢复默认</button>。
+    </div>
+  </div>
+</section>

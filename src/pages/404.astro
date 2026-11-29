@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import Icon from '../components/Icon.astro';
+import { assets } from '../data/site';
+---
+
+<BaseLayout title="信号丢失 · 404" description="页面不存在。" noindex>
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <section class="panel notfound">
+        <img class="notfound__art" src={assets.heroCharacter} alt="" aria-hidden="true" loading="lazy" />
+        <div class="notfound__code">404</div>
+        <div class="mono" style="font-size: 13px;letter-spacing:.2em;color:var(--accent);margin-top:10px">SIGNAL LOST / 信号丢失</div>
+        <h1>页面未找到</h1>
+        <p>你访问的档案不存在、已被移动，或者从未被写入。检查一下地址，或者回到罗德岛。</p>
+        <div class="notfound__actions">
+          <a href="/" class="btn btn--primary"><Icon name="home" class="icon" /> 返回主页</a>
+          <a href="/archive/" class="btn btn--small"><Icon name="archive" class="icon" /> 浏览归档</a>
+          <a href="/guestbook/" class="btn btn--small"><Icon name="message" class="icon" /> 报错</a>
+        </div>
+      </section>
+    </BlogShell>
+  </div>
+</BaseLayout>

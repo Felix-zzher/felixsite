@@ -1,0 +1,29 @@
+---
+import { assets } from '../data/site';
+---
+
+<section class="panel greeting panel--hover" data-greeting style={`--greeting-image:url('${assets.greetingArt}')`}>
+  <div class="greeting__art"></div>
+  <div class="greeting__body">
+    <div class="greeting__top">
+      <div class="greeting__clock" data-clock>--:--<small>+08</small></div>
+      <div class="greeting__date" data-date>
+        <b>--</b><br />
+        ---- / --
+      </div>
+    </div>
+    <div class="greeting__msg" data-greeting-msg>正在获取当地时间…</div>
+    <div class="greeting__periods" aria-hidden="true">
+      <span data-periods="late-night"></span>
+      <span data-periods="morning"></span>
+      <span data-periods="forenoon"></span>
+      <span data-periods="noon"></span>
+      <span data-periods="afternoon"></span>
+      <span data-periods="evening"></span>
+    </div>
+    <div class="mono" style="font-size: 13px;letter-spacing:.12em;color:var(--faint);margin-top:8px">
+      LOCAL TIME · UTC+08:00
+    </div>
+  </div>
+  <span class="panel__corner"></span>
+</section>
