@@ -3,8 +3,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  // 上线前把这里换成你的真实域名（RSS / sitemap / canonical 会用到）
-  site: 'https://felix-vauclaire.example.com',
+  // RSS / sitemap / canonical 使用的正式域名
+  site: 'https://felixsite.pages.dev',
   output: 'static',
   trailingSlash: 'ignore',
   build: {
