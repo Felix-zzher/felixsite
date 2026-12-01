@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://felix-vauclaire.example.com/sitemap.xml
+Sitemap: https://felixsite.pages.dev/sitemap.xml
