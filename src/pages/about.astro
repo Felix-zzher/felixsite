@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 import { meta, assets, skills, stack, timeline, socials } from '../data/site';
 ---
 
-<BaseLayout title="关于我" description={`关于 ${meta.name}：数据、设计、写作与明日方舟。`}>
+<BaseLayout title="你好Felix" description={`你好，这里是 ${meta.name}：数据、设计、写作与明日方舟。`}>
   <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
     <BlogShell>
       <header class="about-banner reveal">
@@ -13,14 +13,14 @@ import { meta, assets, skills, stack, timeline, socials } from '../data/site';
         <div class="about-banner__body">
           <img class="about-banner__avatar" src={assets.avatar} alt={meta.name} width="84" height="84" />
           <div>
-            <div class="mono" style="font-size: 13px;letter-spacing:.2em;color:var(--accent)">OPERATOR PROFILE / 博士档案</div>
-            <h1 class="about-banner__name">{meta.name}</h1>
-            <div class="about-banner__tagline">“{meta.tagline}”</div>
+            <div class="mono" style="font-size: 13px;letter-spacing:.2em;color:var(--accent)">HELLO / 你好</div>
+            <h1 class="about-banner__name">泥嚎！这里是Felix！</h1>
+            <div class="about-banner__tagline">一个把数据、设计与写作混在一起的人。</div>
             <div class="about-banner__chips">
-              <span>DATA</span>
-              <span>DESIGN</span>
-              <span>CODE</span>
-              <span>PERSONAL ARCHIVE</span>
+              <span>CURIOUS</span>
+              <span>BUILDING</span>
+              <span>WRITING</span>
+              <span>ARKNIGHTS</span>
             </div>
           </div>
         </div>
@@ -30,22 +30,21 @@ import { meta, assets, skills, stack, timeline, socials } from '../data/site';
         <div style="display:flex;flex-direction:column;gap:14px">
           <section class="panel reveal">
             <div class="panel__head">
-              <div class="panel__title"><Icon name="user" class="icon" /><strong>关于我</strong></div>
-              <span class="panel__en">BIO / 01</span>
+              <div class="panel__title"><Icon name="user" class="icon" /><strong>你好Felix</strong></div>
+              <span class="panel__en">HELLO / 01</span>
             </div>
             <div class="panel__body about-copy">
               <p>
-                我是 {meta.name}，一个在数据、设计与文字之间来回的人。目前处于 Gap Year，
-                用一段不被课表切割的时间，重新学习如何安排自己的注意力。
+                我是 <strong>Felix</strong>，一个在数据、设计与文字之间来回的人。
+                喜欢把复杂的东西整理成结构，也喜欢在结构里留一点空白。
               </p>
               <p>
-                我关心的问题大多关于「结构」：一座城市如何组织人的流动，一份数据如何被讲成故事，
-                一个网页如何让人愿意多停留几秒。做研究时用 Python 和 SQL，做页面时用 Astro 和
-                TypeScript，写字时用最普通的 Markdown。
+                现在主要做三件事：用 Python 和 SQL 回答具体的问题，用 Astro 和 TypeScript
+                做可以长期维护的页面，以及把阅读、项目和生活写成可以回看的记录。
               </p>
               <p>
-                这个站点是长期维护的个人档案，也是一次把审美偏好具体化的练习。视觉语言来自
-                明日方舟的工业感、留白与克制的浪漫；内容来自真实的生活、阅读和项目。
+                这个站点是我在泰拉之外的个人档案。视觉语言来自明日方舟的工业感、留白和克制的浪漫，
+                内容来自真实的生活、阅读与项目。欢迎随便逛逛，也欢迎在留言板留下一点痕迹。
               </p>
             </div>
           </section>

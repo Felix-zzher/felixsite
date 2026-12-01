@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+
+const works = [
+  {
+    type: 'vocal',
+    label: '翻唱',
+    title: '夜航星',
+    en: 'NIGHT VOYAGER / COVER',
+    image: '/images/huaban-4542564684.webp',
+    note: '一首还在练习中的翻唱，等设备和状态都到位再正式录。',
+  },
+  {
+    type: 'art',
+    label: '绘画',
+    title: '阿米娅 · 近卫',
+    en: 'AMIYA / GUARD',
+    image: '/images/amiya_guard.png',
+    note: '角色练习：尝试用更硬的边缘和更少的颜色。',
+  },
+  {
+    type: 'art',
+    label: '绘画',
+    title: '特蕾西娅',
+    en: 'THERESA / STUDY',
+    image: '/images/theresa.png',
+    note: '白色与留白的练习，仍在寻找更干净的处理方式。',
+  },
+  {
+    type: 'practice',
+    label: '练习',
+    title: 'Q 版小人',
+    en: 'CHIBI / PRACTICE',
+    image: '/images/q_amiya.png',
+    note: '从 Q 版开始练习形体和表情，页脚那一排就是它们。',
+  },
+  {
+    type: 'vocal',
+    label: '翻唱',
+    title: 'Helena',
+    en: 'HELENA / COVER',
+    image: '/images/music-cover.jpg',
+    note: '正在和 BGM 一起循环的一首，之后可能会有一段不成熟的录音。',
+  },
+  {
+    type: 'practice',
+    label: '练习',
+    title: '场景速涂',
+    en: 'SCENE / SPEEDPAINT',
+    image: '/images/huaban-6900755558.webp',
+    note: '用 40 分钟抓一个气氛，不追求完成度。',
+  },
+];
+---
+
+<BaseLayout title="小试牛刀" description="Felix 的 K 歌、绘画与练习作品。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="TRIALS / 小试牛刀"
+        title="小试牛刀"
+        ghost="ART"
+        description="一些不成熟的翻唱、绘画和练习。这里不是作品集，是一个允许自己从很差开始的地方。"
+        meta={[
+          { icon: 'spark', text: '翻唱 / 绘画 / 练习' },
+          { icon: 'clock', text: '持续补充' },
+          { icon: 'shield', text: '个人非商业作品' },
+        ]}
+      >
+        <a href="/gallery/" class="btn btn--small"><Icon name="album" class="icon" /> 视觉档案</a>
+        <a href="/explore/" class="btn btn--small"><Icon name="chevron-left" class="icon" /> 返回探索</a>
+      </PageHead>
+
+      <div class="trials-feature panel reveal">
+        <div class="trials-feature__image" style="background-image:url('/images/huaban-6602134933.webp')"></div>
+        <div class="trials-feature__body">
+          <div class="mono" style="font-size:13px;letter-spacing:.16em;color:var(--accent)">FEATURED / 01</div>
+          <h2>从“想试试”开始</h2>
+          <p>
+            这里会放一些还没有完全准备好的东西：一段翻唱、几张画、一些练习。
+            它们不一定好，但都是真实发生过的。
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-filters trials-filters">
+        <button class="cat-pill is-active" type="button" data-trials-filter="all">全部</button>
+        <button class="cat-pill" type="button" data-trials-filter="vocal">翻唱</button>
+        <button class="cat-pill" type="button" data-trials-filter="art">绘画</button>
+        <button class="cat-pill" type="button" data-trials-filter="practice">练习</button>
+      </div>
+
+      <div class="trials-grid">
+        {works.map((work) => (
+          <article class="panel trials-card reveal" data-trials-item data-type={work.type}>
+            <div class="trials-card__image" style={`background-image:url('${work.image}')`}></div>
+            <div class="trials-card__body">
+              <div class="trials-card__top">
+                <span class="tag">{work.label}</span>
+                <span class="mono trials-card__en">{work.en}</span>
+              </div>
+              <h2>{work.title}</h2>
+              <p>{work.note}</p>
+              <span class="trials-card__status">资料整理中 / 待上传</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .trials-feature { display: grid; grid-template-columns: 1.1fr 0.9fr; min-height: 230px; overflow: hidden; }
+  .trials-feature__image { background-size: cover; background-position: center; min-height: 230px; filter: saturate(.8); }
+  .trials-feature__body { padding: 24px; display: flex; flex-direction: column; justify-content: center; }
+  .trials-feature__body h2 { margin-top: 8px; font-family: var(--font-display); font-size: 28px; color: var(--ink-strong); }
+  .trials-feature__body p { margin-top: 9px; font-size: 14px; line-height: 1.85; color: var(--muted); }
+  .trials-filters { margin: 4px 0 0; }
+  .trials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .trials-card { overflow: hidden; }
+  .trials-card__image { height: 180px; background-size: cover; background-position: center; filter: saturate(.82); transition: transform .5s ease, filter .3s ease; }
+  .trials-card:hover .trials-card__image { transform: scale(1.03); filter: saturate(1); }
+  .trials-card__body { padding: 14px 15px 16px; }
+  .trials-card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .trials-card__en { font-size: 13px; color: var(--faint); }
+  .trials-card h2 { margin-top: 9px; font-size: 18px; line-height: 1.3; color: var(--ink-strong); }
+  .trials-card p { margin-top: 6px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+  .trials-card__status { display: block; margin-top: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--faint); }
+  .trials-card.is-hidden { display: none; }
+  @media (max-width: 1023px) {
+    .trials-feature { grid-template-columns: 1fr; }
+    .trials-feature__image { min-height: 180px; }
+    .trials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .trials-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLElement>('[data-trials-filter]'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-trials-item]'));
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const type = button.dataset.trialsFilter ?? 'all';
+      buttons.forEach((b) => b.classList.toggle('is-active', b === button));
+      items.forEach((item) => item.classList.toggle('is-hidden', type !== 'all' && item.dataset.type !== type));
+    });
+  });
+</script>

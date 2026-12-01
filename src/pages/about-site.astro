@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { stack, changelog } from '../data/site';
+---
+
+<BaseLayout title="关于本站" description="关于 Felix 的罗德岛档案：设计、技术栈与内容说明。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="THIS SITE / 关于本站"
+        title="关于本站"
+        ghost="SYS"
+        description="一个以明日方舟为视觉主题的个人主页，也是一份长期维护的公开档案。"
+        meta={[
+          { icon: 'code', text: 'Astro 7 + Tailwind 4' },
+          { icon: 'layers', text: '静态输出 · 可部署到 Cloudflare Pages' },
+          { icon: 'clock', text: changelog[0]?.version ?? 'v1.0.0' },
+        ]}
+      >
+        <a href="/changelog/" class="btn btn--small"><Icon name="clock" class="icon" /> 更新日志</a>
+        <a href="/contact/" class="btn btn--small"><Icon name="mail" class="icon" /> 联系我</a>
+      </PageHead>
+
+      <section class="panel reveal">
+        <div class="panel__head">
+          <div class="panel__title"><Icon name="info" class="icon" /><strong>为什么做这个站</strong></div>
+          <span class="panel__en">WHY / 01</span>
+        </div>
+        <div class="panel__body about-site-copy">
+          <p>
+            这里最初只是一个“把链接放上去”的个人主页，后来慢慢变成了一个用来整理自己的地方：
+            文章、项目、照片、社交账号和那些还没有想清楚的想法，都可以先放在这里。
+          </p>
+          <p>
+            视觉上借用了明日方舟的工业感、切角、留白和克制的浪漫；结构上保留了经典三栏博客的阅读节奏。
+            希望它看起来像一份被认真整理过的作战记录，而不是一个堆满组件的模板。
+          </p>
+        </div>
+      </section>
+
+      <div class="about-site-grid">
+        <section class="panel reveal">
+          <div class="panel__head">
+            <div class="panel__title"><Icon name="cpu" class="icon" /><strong>技术栈</strong></div>
+            <span class="panel__en">STACK</span>
+          </div>
+          <div class="panel__body">
+            <div class="tag-cloud">
+              {stack.map((item) => <span class="tag">{item}</span>)}
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal">
+          <div class="panel__head">
+            <div class="panel__title"><Icon name="palette" class="icon" /><strong>设计原则</strong></div>
+            <span class="panel__en">DESIGN</span>
+          </div>
+          <div class="panel__body">
+            <ul class="about-site-list">
+              <li>信息优先：装饰不能挡住内容。</li>
+              <li>克制的对比：深色底、象牙白文字、少量琥珀强调。</li>
+              <li>可读性：正文和功能文字不小于 13px。</li>
+              <li>可维护：内容集中在 Markdown 与 `site.ts`。</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel reveal">
+        <div class="panel__head">
+          <div class="panel__title"><Icon name="shield" class="icon" /><strong>内容与版权</strong></div>
+          <span class="panel__en">CREDITS</span>
+        </div>
+        <div class="panel__body about-site-copy">
+          <p>
+            页面代码可自由修改用于你的个人站点。站内插画、角色立绘与 Q 版小人版权归
+            鹰角网络 / 明日方舟及原画作者所有，仅作个人非商业展示。
+          </p>
+          <p>
+            音乐为 My Chemical Romance《Helena》，专辑封面由站主提供；公开部署前请确认播放与展示授权。
+          </p>
+          <p class="mono" style="font-size:13px;letter-spacing:.08em;color:var(--faint)">
+            BUILT WITH ASTRO · TAILWIND CSS · CLOUDFLARE PAGES
+          </p>
+        </div>
+      </section>
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .about-site-copy p { font-size: 15px; line-height: 1.9; color: var(--muted); margin-bottom: 12px; }
+  .about-site-copy p:last-child { margin-bottom: 0; }
+  .about-site-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .about-site-list { display: flex; flex-direction: column; gap: 9px; }
+  .about-site-list li { position: relative; padding-left: 16px; font-size: 14px; line-height: 1.75; color: var(--muted); }
+  .about-site-list li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+  @media (max-width: 760px) { .about-site-grid { grid-template-columns: 1fr; } }
+</style>

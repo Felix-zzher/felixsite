@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BlogShell from '../components/BlogShell.astro';
 import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
-import { moments } from '../data/site';
 ---
 
 <BaseLayout title="朋友圈" description="Felix 与友邻的短动态、碎片与信号。">
@@ -15,8 +14,8 @@ import { moments } from '../data/site';
         ghost="RSS"
         description="比长文更短的记录，比聊天更慢的更新。这里收集我自己的碎片，也转发友邻的信号。"
         meta={[
-          { icon: 'rss', text: `${moments.length} 条动态` },
-          { icon: 'chat', text: '本地发布演示' },
+          { icon: 'rss', text: '实时读取动态' },
+          { icon: 'shield', text: 'Cloudflare D1 存储' },
           { icon: 'clock', text: '按时间倒序' },
         ]}
       >
@@ -27,18 +26,26 @@ import { moments } from '../data/site';
       <section class="panel reveal">
         <div class="panel__head">
           <div class="panel__title"><Icon name="send" class="icon" /><strong>发布一条动态</strong></div>
-          <span class="panel__en">COMPOSE / LOCAL</span>
+          <span class="panel__en">COMPOSE / LIVE</span>
         </div>
         <div class="panel__body">
           <form class="moment__compose" data-moment-form>
-            <textarea
-              name="text"
-              placeholder="现在在想什么？（仅保存在当前页面，不会上传）"
-              maxlength="280"
-              style="width:100%;min-height:76px;resize:vertical;background:color-mix(in srgb,var(--ink) 3%,transparent);border:1px solid var(--line);padding:9px 11px;font-size: 13px;outline:0"
-            ></textarea>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-              <span class="form-note">前端演示 · 接入后端后可持久化</span>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="moment-author">昵称</label>
+                <input id="moment-author" name="author" type="text" placeholder="怎么称呼你？" maxlength="24" required />
+              </div>
+              <div class="form-field">
+                <label for="moment-title">标题（可选）</label>
+                <input id="moment-title" name="title" type="text" placeholder="给这条动态一个标题" maxlength="60" />
+              </div>
+              <div class="form-field form-field--full">
+                <label for="moment-content">内容</label>
+                <textarea id="moment-content" name="content" placeholder="现在在想什么？" maxlength="400" required></textarea>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px">
+              <span class="form-note">发布后立即显示，存入站点数据库。</span>
               <button type="submit" class="btn btn--primary btn--small"><Icon name="send" class="icon" /> 发布</button>
             </div>
           </form>
@@ -46,32 +53,11 @@ import { moments } from '../data/site';
       </section>
 
       <div class="moment-list" id="moment-list" data-moment-list>
-        {moments.map((moment) => (
-          <article class="panel moment reveal">
-            <img class="moment__avatar" src={moment.avatar} alt={`${moment.author} 的头像`} loading="lazy" width="38" height="38" />
-            <div class="moment__body">
-              <div class="moment__head">
-                <span class="moment__author">{moment.author}</span>
-                <span class:list={['moment__source', { 'moment__source--self': moment.source === 'self' }]}>
-                  {moment.source === 'self' ? 'SELF' : 'EXTERNAL'}
-                </span>
-                <span class="moment__date">{moment.date}</span>
-              </div>
-              <h2 class="moment__title">
-                {moment.link ? <a href={moment.link} target={moment.link.startsWith('http') ? '_blank' : undefined} rel="noopener">{moment.title}</a> : moment.title}
-              </h2>
-              <p class="moment__text">{moment.excerpt}</p>
-              {moment.images && moment.images.length > 0 && (
-                <div class="moment__images">
-                  {moment.images.map((src) => <img src={src} alt="" loading="lazy" />)}
-                </div>
-              )}
-              <div class="moment__tags">
-                {moment.tags.map((tag) => <a href={`/tags/#${encodeURIComponent(tag)}`} class="tag">#{tag}</a>)}
-              </div>
-            </div>
-          </article>
-        ))}
+        <div class="empty-state">
+          <div class="empty-state__icon">◇</div>
+          <h3>正在读取动态</h3>
+          <p>真实发布的动态会显示在这里。</p>
+        </div>
       </div>
 
       <div class="mono" style="text-align:center;font-size: 13px;letter-spacing:.14em;color:var(--faint);padding:10px 0">

@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { socialMatrix } from '../data/site';
+
+const ids = ['x', 'facebook', 'youtube', 'instagram', 'douyin', 'bilibili', 'xiaohongshu'];
+const items = ids
+  .map((id) => socialMatrix.find((item) => item.id === id))
+  .filter((item): item is (typeof socialMatrix)[number] => Boolean(item));
+---
+
+<aside class="social-rail" aria-label="社交平台快捷入口">
+  <span class="social-rail__cap" aria-hidden="true">CONNECT</span>
+  <span class="social-rail__line" aria-hidden="true"></span>
+  {items.map((item) => (
+    <a
+      href={item.placeholder ? undefined : item.href}
+      target={item.placeholder ? undefined : '_blank'}
+      rel={item.placeholder ? undefined : 'noopener noreferrer'}
+      class:list={['social-rail__item', { 'is-pending': item.placeholder }]}
+      aria-label={item.placeholder ? `${item.label}：待补充` : `${item.label}：${item.handle}`}
+      title={item.placeholder ? `${item.label} · 待补充` : `${item.label} · ${item.handle}`}
+    >
+      <Icon name={item.icon} size={17} />
+      <span class="social-rail__tip">{item.placeholder ? `${item.label} · 待补充` : item.label}</span>
+    </a>
+  ))}
+  <span class="social-rail__line" aria-hidden="true"></span>
+</aside>

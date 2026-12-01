@@ -13,6 +13,11 @@ const staticPaths = [
   '/chat/',
   '/moments/',
   '/about/',
+  '/journey/',
+  '/about-site/',
+  '/contact/',
+  '/explore/',
+  '/trials/',
   '/projects/',
   '/gallery/',
   '/tools/',
@@ -21,7 +26,7 @@ const staticPaths = [
 ];
 
 export async function GET(context: APIContext) {
-  const base = (context.site ?? new URL('https://felix-vauclaire.example.com')).toString().replace(/\/$/, '');
+  const base = (context.site ?? new URL('https://felixsite.pages.dev')).toString().replace(/\/$/, '');
   const posts = await getAllPosts();
   const urls = [
     ...staticPaths,

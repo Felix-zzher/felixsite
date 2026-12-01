@@ -19,6 +19,23 @@ import Icon from './Icon.astro';
     </div>
 
     <div class="settings-group">
+      <div class="settings-label"><span>LANGUAGE / 顶部菜单</span><span>仅导航</span></div>
+      <div class="seg" data-setting="lang">
+        <button type="button" data-value="zh" class="is-active">中文</button>
+        <button type="button" data-value="en">English</button>
+      </div>
+      <div class="settings-note" style="margin-top:7px">语言切换目前只改变顶部导航，正文仍为中文。</div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-label"><span>FONT / 正文字体</span><span>可切换</span></div>
+      <div class="seg" data-setting="font">
+        <button type="button" data-value="default" class="is-active">默认字体</button>
+        <button type="button" data-value="wenkai">霞鹜文楷</button>
+      </div>
+    </div>
+
+    <div class="settings-group">
       <div class="settings-label"><span>ACCENT / 强调色</span><span>RHODES</span></div>
       <div class="swatches" data-setting="accent">
         <button type="button" class="swatch is-active" data-value="amber" aria-label="琥珀黄" style="--sw:#f5c451"><span></span></button>

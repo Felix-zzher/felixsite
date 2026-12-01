@@ -100,23 +100,26 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
                   <Icon name="message" class="icon" />
                   <strong>评论</strong>
                 </div>
-                <span class="panel__en">LOCAL / DEMO</span>
+                <span class="panel__en">LIVE / D1</span>
               </div>
               <div class="panel__body">
                 <form class="comment-form" data-comment-form data-post-id={post.id}>
                   <input type="text" name="name" placeholder="你的名字" maxlength="24" autocomplete="nickname" />
                   <div style="display:flex;align-items:center;font-family:var(--font-mono);font-size: 13px;color:var(--faint);letter-spacing:.08em">
-                    LOCAL ONLY · 本地演示
+                    PUBLIC · 公开可见
                   </div>
-                  <textarea name="text" placeholder="写点什么…（保存在当前浏览器）" maxlength="400" required></textarea>
+                  <textarea name="text" placeholder="写点什么…（发布后公开）" maxlength="400" required></textarea>
                   <button type="submit" class="btn btn--primary" style="grid-column:1/-1;justify-self:start">
                     <Icon name="send" class="icon" /> 发表评论
                   </button>
                 </form>
-                <div class="comment-list" data-comment-list></div>
-                <p class="form-note" style="margin-top:12px">
-                  当前为本地演示评论，刷新后仍会保留；接入 Waline / Giscus 后可实现跨设备同步与审核。
-                </p>
+                <div class="comment-list" data-comment-list>
+                  <div class="empty-state">
+                    <div class="empty-state__icon">◇</div>
+                    <h3>正在读取评论</h3>
+                    <p>真实评论会显示在这里。</p>
+                  </div>
+                </div>
               </div>
             </section>
           </div>

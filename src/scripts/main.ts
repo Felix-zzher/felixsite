@@ -3,6 +3,8 @@
    Client-side interactions
    ============================================================ */
 
+import { initBackend } from './backend';
+
 export {};
 
 interface SearchEntry {
@@ -64,6 +66,12 @@ function syncSettingUI() {
   qsa<HTMLButtonElement>('[data-setting="cards"] button').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.value === root.dataset.cards);
   });
+  qsa<HTMLButtonElement>('[data-setting="lang"] button').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.value === root.dataset.lang);
+  });
+  qsa<HTMLButtonElement>('[data-setting="font"] button').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.value === root.dataset.font);
+  });
   const motion = qs<HTMLButtonElement>('[data-setting="motion"]');
   motion?.classList.toggle('is-on', root.dataset.motion !== 'off');
   const particles = qs<HTMLButtonElement>('[data-setting="particles"]');
@@ -100,6 +108,22 @@ function initTheme() {
     });
   });
 
+  qsa<HTMLButtonElement>('[data-setting="lang"] button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      root.dataset.lang = btn.dataset.value === 'en' ? 'en' : 'zh';
+      safeSet('felix-lang', root.dataset.lang);
+      syncSettingUI();
+    });
+  });
+
+  qsa<HTMLButtonElement>('[data-setting="font"] button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      root.dataset.font = btn.dataset.value === 'wenkai' ? 'wenkai' : 'default';
+      safeSet('felix-font', root.dataset.font);
+      syncSettingUI();
+    });
+  });
+
   const toggles: Record<string, { attr: string; key: string; invert?: boolean }> = {
     motion: { attr: 'motion', key: 'felix-motion' },
     particles: { attr: 'particles', key: 'felix-particles' },
@@ -118,7 +142,7 @@ function initTheme() {
   });
 
   qs<HTMLButtonElement>('[data-settings-reset]')?.addEventListener('click', () => {
-    ['felix-theme', 'felix-accent', 'felix-cards', 'felix-motion', 'felix-particles', 'felix-wallpaper'].forEach((key) => {
+    ['felix-theme', 'felix-accent', 'felix-cards', 'felix-motion', 'felix-particles', 'felix-wallpaper', 'felix-lang', 'felix-font'].forEach((key) => {
       try {
         localStorage.removeItem(key);
       } catch {
@@ -131,6 +155,8 @@ function initTheme() {
     root.dataset.motion = 'on';
     root.dataset.particles = 'on';
     root.dataset.wallpaper = 'on';
+    root.dataset.lang = 'zh';
+    root.dataset.font = 'default';
     syncSettingUI();
     showToast('已恢复默认外观');
     window.dispatchEvent(new CustomEvent('felix:particles'));
@@ -924,227 +950,6 @@ function initGallery() {
   });
 }
 
-/* ------------------------------ chat / guestbook / moments ------------------------------ */
-function initChat() {
-  const form = qs<HTMLFormElement>('[data-chat-form]');
-  const log = qs<HTMLElement>('[data-chat-log]');
-  const input = qs<HTMLInputElement>('[data-chat-input]');
-  if (!form || !log || !input) return;
-
-  const storageKey = 'felix-chat-log';
-  const base = [
-    { name: '阿米娅', self: false, text: '博士，欢迎回来。今天也辛苦了。', avatar: '/images/q_amiya.png', time: '20:42' },
-    { name: 'Felix', self: true, text: '晚上好。刚把新的主页部署上去，来看看？', avatar: '/images/avatar.png', time: '20:44' },
-    { name: 'W', self: false, text: '……还行。至少比上次那个闪来闪去的版本安静多了。', avatar: '/images/q_dusk.png', time: '20:46' },
-    { name: 'Felix', self: true, text: '谢谢，我把动效开关放进了设置里。', avatar: '/images/avatar.png', time: '20:47' },
-  ];
-
-  type Msg = { name: string; self: boolean; text: string; avatar: string; time: string };
-  let messages: Msg[] = base;
-  try {
-    const saved = JSON.parse(safeGet(storageKey) ?? '[]');
-    if (Array.isArray(saved) && saved.length) messages = [...base, ...saved];
-  } catch {
-    /* ignore */
-  }
-
-  const render = () => {
-    log.innerHTML = messages
-      .map(
-        (msg) => `
-      <div class="chat-msg${msg.self ? ' chat-msg--self' : ''}">
-        <img class="chat-msg__avatar" src="${msg.avatar}" alt="" loading="lazy" />
-        <div class="chat-msg__body">
-          <div class="chat-msg__name">${escapeHtml(msg.name)} · ${msg.time}</div>
-          <div class="chat-msg__text">${escapeHtml(msg.text)}</div>
-        </div>
-      </div>`,
-      )
-      .join('');
-    log.scrollTop = log.scrollHeight;
-  };
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const text = input.value.trim();
-    if (!text) return;
-    const now = new Date();
-    const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-    const mine: Msg = { name: 'Felix', self: true, text, avatar: '/images/avatar.png', time };
-    messages.push(mine);
-    input.value = '';
-    render();
-    try {
-      const saved = JSON.parse(safeGet(storageKey) ?? '[]');
-      saved.push(mine);
-      safeSet(storageKey, JSON.stringify(saved.slice(-40)));
-    } catch {
-      /* ignore */
-    }
-    window.setTimeout(() => {
-      const replies = ['收到，博士。', '这条我记下了。', '嗯，听起来不错。', '需要我帮你整理进档案吗？'];
-      const reply: Msg = {
-        name: '阿米娅',
-        self: false,
-        text: replies[Math.floor(Math.random() * replies.length)],
-        avatar: '/images/q_amiya.png',
-        time,
-      };
-      messages.push(reply);
-      render();
-    }, 700);
-  });
-
-  qsa<HTMLButtonElement>('[data-chat-emoji]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      input.value += btn.textContent ?? '';
-      input.focus();
-    });
-  });
-
-  render();
-}
-
-function initGuestbook() {
-  const form = qs<HTMLFormElement>('[data-guestbook-form]');
-  const list = qs<HTMLElement>('[data-guestbook-list]');
-  if (!form || !list) return;
-  const key = 'felix-guestbook';
-  const seedHTML = list.innerHTML;
-  type Entry = { name: string; text: string; date: string };
-  let entries: Entry[] = [];
-  try {
-    entries = JSON.parse(safeGet(key) ?? '[]');
-  } catch {
-    entries = [];
-  }
-
-  const render = () => {
-    if (!entries.length) {
-      list.innerHTML = seedHTML;
-      return;
-    }
-    list.innerHTML =
-      entries
-        .slice()
-        .reverse()
-        .map(
-          (entry) => `
-      <div class="guest-item">
-        <div class="guest-item__avatar">${escapeHtml(entry.name.slice(0, 1).toUpperCase())}</div>
-        <div>
-          <div class="guest-item__head">
-            <span class="guest-item__name">${escapeHtml(entry.name)}</span>
-            <span class="guest-item__date">${escapeHtml(entry.date)}</span>
-          </div>
-          <div class="guest-item__text">${escapeHtml(entry.text)}</div>
-        </div>
-      </div>`,
-        )
-        .join('') + seedHTML;
-  };
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const name = String(data.get('name') ?? '').trim() || '匿名访客';
-    const text = String(data.get('message') ?? '').trim();
-    if (!text) return;
-    const now = new Date();
-    const entry: Entry = {
-      name: name.slice(0, 24),
-      text: text.slice(0, 400),
-      date: `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`,
-    };
-    entries.push(entry);
-    safeSet(key, JSON.stringify(entries.slice(-50)));
-    const textarea = form.querySelector('textarea') as HTMLTextAreaElement | null;
-    if (textarea) textarea.value = '';
-    render();
-    showToast('留言已保存在本地');
-  });
-
-  render();
-}
-
-function initComments() {
-  const form = qs<HTMLFormElement>('[data-comment-form]');
-  const list = qs<HTMLElement>('[data-comment-list]');
-  if (!form || !list) return;
-  const key = `felix-comments-${form.dataset.postId ?? location.pathname}`;
-  type Entry = { name: string; text: string; date: string };
-  let entries: Entry[] = [];
-  try {
-    entries = JSON.parse(safeGet(key) ?? '[]');
-  } catch {
-    entries = [];
-  }
-  const render = () => {
-    list.innerHTML = entries
-      .slice()
-      .reverse()
-      .map(
-        (entry) => `
-      <div class="comment">
-        <div class="guest-item__avatar">${escapeHtml(entry.name.slice(0, 1).toUpperCase())}</div>
-        <div>
-          <div class="comment__name">${escapeHtml(entry.name)}<span class="comment__date">${entry.date}</span></div>
-          <div class="comment__text">${escapeHtml(entry.text)}</div>
-        </div>
-      </div>`,
-      )
-      .join('');
-  };
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const name = String(data.get('name') ?? '').trim() || '匿名';
-    const text = String(data.get('text') ?? '').trim();
-    if (!text) return;
-    const now = new Date();
-    entries.push({
-      name: name.slice(0, 20),
-      text: text.slice(0, 400),
-      date: `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
-    });
-    safeSet(key, JSON.stringify(entries.slice(-40)));
-    const textarea = form.querySelector('textarea') as HTMLTextAreaElement | null;
-    if (textarea) textarea.value = '';
-    render();
-    showToast('评论已保存在本地');
-  });
-  render();
-}
-
-function initMomentsComposer() {
-  const form = qs<HTMLFormElement>('[data-moment-form]');
-  const list = qs<HTMLElement>('[data-moment-list]');
-  if (!form || !list) return;
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const text = (form.querySelector('textarea') as HTMLTextAreaElement | null)?.value.trim();
-    if (!text) return;
-    const now = new Date();
-    const item = document.createElement('article');
-    item.className = 'panel moment';
-    item.innerHTML = `
-      <img class="moment__avatar" src="/images/avatar.png" alt="" />
-      <div class="moment__body">
-        <div class="moment__head">
-          <span class="moment__author">Felix</span>
-          <span class="moment__source moment__source--self">SELF</span>
-          <span class="moment__date">${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}</span>
-        </div>
-        <div class="moment__title">刚刚发布</div>
-        <p class="moment__text">${escapeHtml(text)}</p>
-      </div>`;
-    list.prepend(item);
-    const textarea = form.querySelector('textarea') as HTMLTextAreaElement | null;
-    if (textarea) textarea.value = '';
-    showToast('动态已发布（仅本地）');
-  });
-}
-
 /* ------------------------------ tools ------------------------------ */
 function initTools() {
   const randomBtn = qs<HTMLButtonElement>('[data-random-operator]');
@@ -1232,10 +1037,7 @@ function boot() {
   initPostList();
   initParticles();
   initGallery();
-  initChat();
-  initGuestbook();
-  initComments();
-  initMomentsComposer();
+  initBackend();
   initTools();
   initToc();
 

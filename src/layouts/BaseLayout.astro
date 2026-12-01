@@ -37,12 +37,12 @@ const searchIndex = posts.map((post) => ({
 }));
 
 const pageTitle = title.includes(meta.name) ? title : `${title} · ${meta.name}`;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://felix-vauclaire.example.com').toString();
-const ogImage = new URL(image, Astro.site ?? 'https://felix-vauclaire.example.com').toString();
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://felixsite.pages.dev').toString();
+const ogImage = new URL(image, Astro.site ?? 'https://felixsite.pages.dev').toString();
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-theme="dark" data-accent="amber" data-cards="soft" data-motion="on" data-particles="on" data-wallpaper="on">
+<html lang="zh-CN" data-theme="dark" data-accent="amber" data-cards="soft" data-motion="on" data-particles="on" data-wallpaper="on" data-lang="zh" data-font="default">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -75,6 +75,7 @@ const ogImage = new URL(image, Astro.site ?? 'https://felix-vauclaire.example.co
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
     />
+    <link rel="stylesheet" href="/fonts/lxgw-wenkai.css" />
 
     <script is:inline>
       (() => {
@@ -86,12 +87,16 @@ const ogImage = new URL(image, Astro.site ?? 'https://felix-vauclaire.example.co
           const motion = localStorage.getItem('felix-motion');
           const particles = localStorage.getItem('felix-particles');
           const wallpaper = localStorage.getItem('felix-wallpaper');
+          const lang = localStorage.getItem('felix-lang');
+          const font = localStorage.getItem('felix-font');
           if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
           if (accent) root.dataset.accent = accent;
           if (cards) root.dataset.cards = cards;
           if (motion) root.dataset.motion = motion;
           if (particles) root.dataset.particles = particles;
           if (wallpaper) root.dataset.wallpaper = wallpaper;
+          if (lang === 'zh' || lang === 'en') root.dataset.lang = lang;
+          if (font === 'default' || font === 'wenkai') root.dataset.font = font;
           root.classList.add('js');
         } catch {}
       })();

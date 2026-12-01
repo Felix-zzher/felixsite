@@ -438,6 +438,12 @@ body.is-playing [data-music-icon="pause"] { display: block; }
 .music-loop-note { margin-top: 10px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; color: var(--faint); text-align: center; }
 
 #settings-panel { top: calc(var(--nav-h) + 26px); right: max(18px, calc((100vw - var(--page-w)) / 2 + 18px)); width: 360px; max-height: calc(100vh - 110px); overflow-y: auto; }
+#settings-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(780px, calc(100svh - 110px));
+}
+#settings-panel .settings-body { overflow-y: auto; }
 .settings-body { padding: 15px 16px 18px; }
 .settings-group { padding: 13px 0; border-bottom: 1px solid var(--line); }
 .settings-group:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -742,18 +748,24 @@ html[data-theme="light"] .hero__copy::before {
   transition: 0.22s ease;
 }
 .btn .icon { width: 14px; height: 14px; }
-.btn::before {
-  content: ""; position: absolute; inset: 0; background: var(--accent);
-  transform: translateY(101%); transition: transform .28s cubic-bezier(.2,.8,.2,1);
-  z-index: 0;
+/* 直接切换背景与前景色，避免滑入色块盖住文字/图标 */
+.btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
-.btn > * { position: relative; z-index: 1; }
-.btn:hover { border-color: var(--accent); color: var(--accent-ink); }
-.btn:hover::before { transform: translateY(0); }
 .btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
-.btn--primary::before { background: var(--ink); }
-.btn--primary:hover { color: var(--accent-ink); border-color: var(--ink); }
+.btn--primary:hover {
+  background: color-mix(in srgb, var(--accent) 82%, var(--ink));
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
 .btn--ghost { border-color: var(--line-strong); color: var(--ink); background: rgba(8,10,11,.42); backdrop-filter: blur(6px); }
+.btn--ghost:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
 html[data-theme="light"] .btn--ghost { background: rgba(255,253,246,.55); }
 .btn--small { min-height: 30px; padding: 0 12px; font-size: 13px; }
 
@@ -1593,6 +1605,7 @@ html[data-theme="light"] .operator-card__body {
 .empty-state__icon { width: 48px; height: 48px; margin: 0 auto 12px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--accent); }
 .empty-state h3 { font-family: var(--font-display); font-size: 18px; color: var(--ink); }
 .empty-state p { font-size: 13px; color: var(--muted); margin-top: 6px; }
+[data-friends-list] > .empty-state { grid-column: 1 / -1; }
 
 .notfound { position: relative; min-height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; overflow: hidden; }
 .notfound__code { font-family: var(--font-display); font-size: clamp(5rem, 14vw, 10rem); line-height: .8; color: transparent; -webkit-text-stroke: 1px var(--accent-line); opacity: .8; }
@@ -1857,8 +1870,10 @@ html[data-motion="off"] .reveal { opacity: 1; transform: none; }
   .site-nav__bar { gap: 6px; }
 }
 
-@media (max-width: 1150px) {
-  .nav-brand__suffix,
+@media (max-width: 1699px) {
+  .nav-brand__suffix { display: none; }
+}
+@media (max-width: 1799px) {
   .nav-brand__id { display: none; }
 }
 
@@ -2078,4 +2093,218 @@ html[data-motion="off"] .reveal { opacity: 1; transform: none; }
   .page-head__desc { font-size: calc(13px * var(--font-scale)); }
   .prose { font-size: calc(15.5px * var(--font-scale)); }
   .btn { font-size: calc(13px * var(--font-scale)); }
+}
+
+/* ============================================================
+   24. Navigation 2.0
+   芯片分隔 + 双语 + 语言切换
+   ============================================================ */
+.nav-links { gap: 0; }
+.nav-link { padding: 0 10px; gap: 7px; }
+.nav-link__text { gap: 2px; }
+.nav-link__en { display: block; }
+.nav-link__zh { color: var(--ink); }
+.nav-link__en { color: var(--faint); }
+html[data-lang="zh"] .nav-link__zh { font-size: 14px; color: var(--ink); }
+html[data-lang="zh"] .nav-link__en { font-size: 13px; color: var(--faint); }
+html[data-lang="en"] .nav-link__en { font-size: 14px; color: var(--ink); }
+html[data-lang="en"] .nav-link__zh { font-size: 13px; color: var(--faint); }
+
+/* 芯片/电路板质感的栏目分隔 */
+.nav-chip-sep {
+  position: relative;
+  width: 18px;
+  height: 26px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: .8;
+}
+.nav-chip-sep::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(transparent, var(--line-strong) 24%, var(--line-strong) 76%, transparent);
+}
+.nav-chip-sep::after {
+  content: "";
+  position: relative;
+  z-index: 1;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: 1px solid var(--line-strong);
+  background:
+    linear-gradient(var(--accent), var(--accent)) center / 3px 1px no-repeat,
+    var(--bg);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 8px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+
+/* 悬停桥必须收窄到栏目自身，否则会扫到相邻的“情报站” */
+.nav-item.has-menu::after {
+  left: 0;
+  right: 0;
+  width: auto;
+  transform: none;
+  height: 20px;
+}
+
+@media (max-width: 1439px) {
+  /* 中窄桌面只显示当前语言的主标签，把空间留给栏目间距；>=1440 双行同时显示 */
+  html[data-lang="zh"] .nav-link__en { display: none; }
+  html[data-lang="en"] .nav-link__zh { display: none; }
+  .nav-link__zh,
+  .nav-link__en { font-size: 13px; }
+}
+
+@media (max-width: 1439px) {
+  .nav-link { padding: 0 2px; gap: 2px; }
+  .nav-link__icon { width: 14px; height: 14px; opacity: .82; }
+  .nav-chip-sep { width: 9px; }
+  .nav-chip-sep::before { height: 14px; }
+  .nav-chip-sep::after { width: 5px; height: 5px; }
+}
+
+@media (min-width: 1440px) and (max-width: 1599px) {
+  .nav-link { padding: 0 8px; gap: 5px; }
+  html[data-lang="zh"] .nav-link__zh { font-size: 14px; }
+  html[data-lang="zh"] .nav-link__en { font-size: 13px; }
+  html[data-lang="en"] .nav-link__en { font-size: 14px; }
+  html[data-lang="en"] .nav-link__zh { font-size: 13px; }
+  .nav-link__icon { width: 15px; height: 15px; opacity: .86; }
+  .nav-chip-sep { width: 14px; }
+  .nav-chip-sep::before { height: 16px; }
+  .nav-chip-sep::after { width: 6px; height: 6px; }
+}
+
+@media (min-width: 1600px) {
+  .nav-link { padding: 0 10px; gap: 6px; }
+  .nav-chip-sep { width: 18px; }
+  .nav-link__icon { width: 16px; height: 16px; }
+  html[data-lang="zh"] .nav-link__zh { font-size: 15px; }
+  html[data-lang="zh"] .nav-link__en { font-size: 13px; }
+  html[data-lang="en"] .nav-link__en { font-size: 15px; }
+  html[data-lang="en"] .nav-link__zh { font-size: 13px; }
+}
+
+/* 首页右侧的社交竖栏：只保留 7 个入口，风格参考 Arknights Global */
+.social-rail {
+  position: fixed;
+  right: 4px;
+  top: 50%;
+  z-index: 820;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 5px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+.social-rail__cap {
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: .18em;
+  color: var(--faint);
+  margin-bottom: 3px;
+}
+.social-rail__line {
+  width: 1px;
+  height: 18px;
+  background: linear-gradient(transparent, var(--line-strong), transparent);
+}
+.social-rail__item {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border: 1px solid transparent;
+  transition: color .18s ease, border-color .18s ease, background .18s ease;
+}
+.social-rail__item:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.social-rail__tip {
+  position: absolute;
+  right: 42px;
+  top: 50%;
+  transform: translateY(-50%) translateX(5px);
+  padding: 4px 7px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  opacity: 0;
+  visibility: hidden;
+  transition: .16s ease;
+}
+.social-rail__item:hover .social-rail__tip,
+.social-rail__item:focus-visible .social-rail__tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+.chat-input { flex-wrap: wrap; }
+.chat-input__name {
+  flex: 0 0 88px !important;
+  width: 88px;
+}
+.chat-input .form-status { flex: 1 0 100%; margin: 6px 2px 0; }
+.form-status {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ok);
+}
+.form-status[data-tone="error"] { color: var(--danger); }
+@media (max-width: 767px) {
+  .chat-input__name { flex-basis: 64px !important; width: 64px; }
+}
+@media (max-width: 1499px) {
+  .social-rail { display: none; }
+}
+
+/* 首页首屏不再被分类条压住：背景完整展示，进入档案后才看到正文 */
+#main-grid { scroll-margin-top: var(--nav-h); }
+.page-grid--home {
+  margin-top: 0;
+  padding-top: 26px;
+}
+@media (max-width: 1023px) {
+  .page-grid--home { margin-top: 0; }
+}
+@media (max-width: 767px) {
+  .page-grid--home { margin-top: 0; padding-top: 18px; }
+  .hero { min-height: 100svh; }
+}
+
+/* 字体切换：默认 → 霞鹜文楷（自托管，部署后不依赖外网 CDN） */
+html[data-font="wenkai"] {
+  --font-body: "LXGW WenKai", "Noto Sans SC", "Microsoft YaHei", serif;
+  --font-display: "Chakra Petch", "LXGW WenKai", "Noto Sans SC", serif;
+  letter-spacing: .01em;
+}
+html[data-font="wenkai"] .mono,
+html[data-font="wenkai"] .nav-brand__id,
+html[data-font="wenkai"] .music-time-row,
+html[data-font="wenkai"] .calendar__day,
+html[data-font="wenkai"] .calendar__dow {
+  --font-mono: "JetBrains Mono", "Cascadia Code", monospace;
 }

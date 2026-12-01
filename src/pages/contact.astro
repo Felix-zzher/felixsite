@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import SocialMatrix from '../components/SocialMatrix.astro';
+import Icon from '../components/Icon.astro';
+import { meta } from '../data/site';
+---
+
+<BaseLayout title="联系我" description="Felix 的商务合作与全媒体矩阵。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="CONTACT / 联系我"
+        title="联系我"
+        ghost="COM"
+        description="商务合作、项目咨询、内容授权，或者只是想说点什么。这里能找到我的所有公开入口。"
+        meta={[
+          { icon: 'mail', text: '商务合作' },
+          { icon: 'link', text: '全媒体矩阵' },
+          { icon: 'shield', text: '不接违规与博彩类合作' },
+        ]}
+      >
+        <a href="#social-matrix" class="btn btn--primary"><Icon name="link" class="icon" /> 全媒体矩阵</a>
+        <a href="/guestbook/" class="btn btn--small"><Icon name="message" class="icon" /> 留言板</a>
+      </PageHead>
+
+      <section class="panel contact-business reveal" aria-labelledby="business-title">
+        <div class="panel__head">
+          <div class="panel__title">
+            <Icon name="mail" class="icon" />
+            <strong id="business-title">商务合作</strong>
+          </div>
+          <span class="panel__en">BUSINESS / 01</span>
+        </div>
+        <div class="panel__body">
+          <p class="contact-business__lead">
+            品牌合作、项目咨询、内容授权与长期共创，欢迎通过邮箱联系。
+            请尽量在邮件里说明合作内容、时间与预算范围，我会在 2–3 个工作日内回复。
+          </p>
+          <button
+            type="button"
+            class="contact-email"
+            data-copy={meta.email}
+            aria-label={`复制商务合作邮箱 ${meta.email}`}
+            title={`点击复制 ${meta.email}`}
+          >
+            <span class="contact-email__icon"><Icon name="mail" size={20} /></span>
+            <span class="contact-email__meta">
+              <span class="contact-email__label">BUSINESS EMAIL / 商务邮箱</span>
+              <strong>{meta.email}</strong>
+            </span>
+            <span class="contact-email__copy"><Icon name="copy" size={13} /> 复制</span>
+          </button>
+        </div>
+      </section>
+
+      <SocialMatrix />
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact-business__lead {
+    max-width: 780px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+  .contact-email {
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+    border: 1px solid var(--accent-line);
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .contact-email:hover {
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    border-color: var(--accent);
+  }
+  .contact-email__icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+  }
+  .contact-email__meta { min-width: 0; flex: 1; }
+  .contact-email__label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: .12em;
+    color: var(--faint);
+  }
+  .contact-email__meta strong {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--ink-strong);
+    overflow-wrap: anywhere;
+  }
+  .contact-email__copy {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+  }
+  @media (max-width: 640px) {
+    .contact-email { align-items: flex-start; flex-wrap: wrap; }
+    .contact-email__meta { flex: 1 1 170px; }
+    .contact-email__meta strong { font-size: 14px; letter-spacing: -.02em; overflow-wrap: normal; word-break: break-word; }
+    .contact-email__copy { margin-left: 56px; }
+  }
+</style>

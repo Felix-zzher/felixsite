@@ -52,7 +52,7 @@ export const assets = {
 };
 
 // ============================================================
-//  导航（与参考站结构一致：一级 + 下拉）
+//  导航（一级栏目 + 下拉）
 // ============================================================
 export type NavChild = { label: string; href: string; en?: string; icon?: string };
 export type NavItem = {
@@ -83,29 +83,40 @@ export const nav: NavItem[] = [
   { label: '咖啡厅', en: 'CAFÉ', href: '/chat/', icon: 'chat', activePaths: ['/chat'] },
   { label: '朋友圈', en: 'MOMENTS', href: '/moments/', icon: 'rss', activePaths: ['/moments'] },
   {
-    label: '我的',
-    en: 'MINE',
+    label: '干员档案',
+    en: 'OPERATOR',
     icon: 'user',
-    activePaths: ['/projects', '/gallery', '/anime', '/bangumi', '/tools', '/sponsor'],
+    activePaths: ['/about', '/journey'],
     children: [
-      { label: '项目', en: 'PROJECTS', href: '/projects/', icon: 'code' },
-      { label: '相册', en: 'GALLERY', href: '/gallery/', icon: 'album' },
-      { label: '追番', en: 'ANIME', href: '/anime/', icon: 'film' },
-      { label: '番剧', en: 'BANGUMI', href: '/bangumi/', icon: 'book' },
-      { label: '工具', en: 'TOOLS', href: '/tools/', icon: 'tools' },
-      { label: '赞助', en: 'SPONSOR', href: '/sponsor/', icon: 'heart' },
+      { label: '你好Felix', en: 'HELLO FELIX', href: '/about/', icon: 'user' },
+      { label: '作战记录', en: 'COMBAT LOG', href: '/journey/', icon: 'terminal' },
     ],
   },
   {
-    label: '关于',
-    en: 'ABOUT',
+    label: '情报站',
+    en: 'INTEL',
     icon: 'info',
-    activePaths: ['/about', '/guestbook', '/changelog', '/lottie'],
+    activePaths: [
+      '/about-site',
+      '/contact',
+      '/guestbook',
+      '/changelog',
+      '/lottie',
+      '/explore',
+      '/trials',
+      '/projects',
+      '/gallery',
+      '/anime',
+      '/tools',
+      '/sponsor',
+    ],
     children: [
-      { label: '关于我', en: 'PROFILE', href: '/about/', icon: 'user' },
+      { label: '关于本站', en: 'THIS SITE', href: '/about-site/', icon: 'info' },
+      { label: '联系我', en: 'CONTACT', href: '/contact/', icon: 'mail' },
       { label: '留言板', en: 'GUESTBOOK', href: '/guestbook/', icon: 'chat' },
       { label: '更新日志', en: 'CHANGELOG', href: '/changelog/', icon: 'clock' },
       { label: 'Lottie', en: 'MOTION', href: '/lottie/', icon: 'spark' },
+      { label: '探索更多', en: 'EXPLORE', href: '/explore/', icon: 'layers' },
     ],
   },
 ];
@@ -215,74 +226,10 @@ export type Friend = {
   color: string;
 };
 
-export const friends: Friend[] = [
-  {
-    name: 'Felix',
-    en: 'SELF',
-    slogan: 'things are better if i stay',
-    tags: ['blog', 'arknights'],
-    avatar: '/images/avatar.png',
-    url: '/',
-    updated: '2026-11-22',
-    visits: 143,
-    color: '#f5c451',
-  },
-  {
-    name: 'AIOVTE · 雪',
-    en: 'AIOVTE',
-    slogan: '雨潮会记录生命中的每一个瞬间。',
-    tags: ['ai', 'tools'],
-    avatar: '/images/q_dusk.png',
-    url: '#',
-    updated: '2026-11-19',
-    visits: 1333,
-    color: '#6fc3d9',
-  },
-  {
-    name: 'Detached',
-    en: 'DETACHED',
-    slogan: '独立开发者的技术、工具与生活博客。',
-    tags: ['dev', 'tools'],
-    avatar: '/images/q_texas.png',
-    url: '#',
-    updated: '2026-11-08',
-    visits: 756,
-    color: '#9fb7ff',
-  },
-  {
-    name: '夏夜流萤',
-    en: 'FIREFLY',
-    slogan: '飞雪之食自梦的长夜亮起，绽放在欣赏的明天。',
-    tags: ['tech', 'essay'],
-    avatar: '/images/q_mousse.png',
-    url: '#',
-    updated: '2026-07-26',
-    visits: 725,
-    color: '#7bd6a4',
-  },
-  {
-    name: '墨鸢',
-    en: 'INK KITE',
-    slogan: '在代码与夜航之间，记录微小的光。',
-    tags: ['dev', 'essay'],
-    avatar: '/images/q_surtr.png',
-    url: '#',
-    updated: '2026-11-25',
-    visits: 512,
-    color: '#a88bff',
-  },
-  {
-    name: '罗德岛人事部',
-    en: 'RHODES',
-    slogan: '欢迎回来，博士。',
-    tags: ['arknights', 'game'],
-    avatar: '/images/q_amiya.png',
-    url: 'https://ak.hypergryph.com/',
-    updated: '2026-10-30',
-    visits: 999,
-    color: '#e4573f',
-  },
-];
+export const friends: Friend[] = [];
+
+// 友链、朋友圈、留言、咖啡厅与评论由 Cloudflare Pages Functions + D1 提供（/functions/api）。
+// 这里不再保留任何演示数据，部署后端后由真实访客写入与审核。
 
 // ============================================================
 //  朋友圈动态
@@ -299,61 +246,7 @@ export type Moment = {
   images?: string[];
 };
 
-export const moments: Moment[] = [
-  {
-    source: 'self',
-    author: 'Felix',
-    avatar: '/images/avatar.png',
-    date: '2026-11-22',
-    title: '新主页上线：把罗德岛搬进浏览器',
-    excerpt:
-      '重构了整套布局：三栏、归档、音乐、外观设置都保留，视觉换成更接近泰拉的工业感。首屏用阿米娅做视觉锚点，希望这次能久一点。',
-    tags: ['blog', 'arknights', 'design'],
-    images: ['/images/huaban-3554867093.webp', '/images/huaban-4542564684.webp'],
-  },
-  {
-    source: 'external',
-    author: 'AIOVTE · 雪',
-    avatar: '/images/q_dusk.png',
-    date: '2026-11-20',
-    title: '慎用来历不明的协议端',
-    excerpt:
-      '随着几个区块后图标突然裸奔，一批又一批的协议端如雨后春笋般冒了出来。选择工具之前，先确认它把你带向哪里。',
-    tags: ['essay', 'tools'],
-    link: '#',
-  },
-  {
-    source: 'external',
-    author: 'Detached',
-    avatar: '/images/q_texas.png',
-    date: '2026-11-19',
-    title: '互联聊天室更新',
-    excerpt: '跨站互联聊天功能上线，支持昵称、头像与消息同步。',
-    tags: ['blog', 'chat'],
-    link: '#',
-  },
-  {
-    source: 'self',
-    author: 'Felix',
-    avatar: '/images/avatar.png',
-    date: '2026-11-17',
-    title: '在石河子看见一场很慢的日落',
-    excerpt:
-      '从图书馆出来时天还是亮的，走到操场边就只剩下一条橙色的线。Gap year 的好处之一，是终于愿意为一场日落停下来二十分钟。',
-    tags: ['life', 'photo'],
-    images: ['/images/huaban-6900755558.webp'],
-  },
-  {
-    source: 'external',
-    author: '墨鸢',
-    avatar: '/images/q_surtr.png',
-    date: '2026-11-15',
-    title: '夜航日志：把复杂留给系统',
-    excerpt: '重新整理了设置、背景与卡片层级，希望阅读回到内容本身。',
-    tags: ['design', 'journal'],
-    link: '#',
-  },
-];
+export const moments: Moment[] = [];
 
 // ============================================================
 //  项目
@@ -596,7 +489,7 @@ export const tools = [
 ];
 
 // ============================================================
-//  尚未完成的档案页（anime / bangumi / bills / sponsor / lottie）
+//  尚未完成的档案页（anime / bills / sponsor / lottie）
 // ============================================================
 export type PlaceholderPage = {
   slug: string;
@@ -619,16 +512,6 @@ export const placeholderPages: PlaceholderPage[] = [
     icon: 'film',
     progress: 35,
     notes: ['年度观看清单', '短评与评分', '和友邻的同步'],
-  },
-  {
-    slug: 'bangumi',
-    title: '番剧档案',
-    en: 'BANGUMI',
-    eyebrow: 'MEDIA / ARCHIVE',
-    description: '更完整的番剧资料库，包含制作信息、观看进度与截图收藏。',
-    icon: 'book',
-    progress: 20,
-    notes: ['制作组索引', '观看进度', '截图与分镜'],
   },
   {
     slug: 'bills',
@@ -675,12 +558,37 @@ export type ChangelogItem = {
 
 export const changelog: ChangelogItem[] = [
   {
+    version: 'v2.0.0',
+    date: '2026-12-01',
+    title: '导航 2.0 · 新页面 · 真实后端',
+    tag: 'MAJOR',
+    items: [
+      '导航重构为芯片分隔与中英双语，修复下拉菜单被相邻栏目抢占的问题。',
+      '新增干员档案（你好Felix / 作战记录）、情报站（联系我 / 探索更多 / 小试牛刀）。',
+      '首页首屏完整展示背景，新增右侧社交竖栏；全媒体矩阵移至联系我。',
+      '新增霞鹜文楷字体切换与顶部菜单语言切换。',
+      '友链、咖啡厅、留言板、朋友圈、评论改为 Cloudflare D1 真实数据。',
+    ],
+  },
+  {
+    version: 'v1.1.0',
+    date: '2026-11-30',
+    title: '字体、社交矩阵与内容整理',
+    tag: 'FEATURE',
+    items: [
+      '新增霞鹜文楷自托管字体与字体切换入口。',
+      '全媒体矩阵补齐 18 个平台并迁至联系我页面。',
+      '全站最小字号提升至 13px，修复按钮 hover 文字被覆盖。',
+      '移除原作者信息与所有演示数据。',
+    ],
+  },
+  {
     version: 'v1.0.0',
     date: '2026-11-22',
     title: '罗德岛档案 · 初始版本',
     tag: 'MAJOR',
     items: [
-      '重构为 Astro 7 + Tailwind CSS 4，三栏布局对齐参考站。',
+      '重构为 Astro 7 + Tailwind CSS 4，采用经典三栏版式。',
       '新增明日方舟主题首屏、角色立绘与工业 HUD 视觉。',
       '完成金属光年、归档、分类、标签、友链、朋友圈、咖啡厅、统计等页面。',
       '加入音乐播放器、搜索、主题切换、强调色、动效开关与粒子背景。',

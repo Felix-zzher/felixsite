@@ -24,8 +24,10 @@ function isActive(item: (typeof nav)[number]) {
     </a>
 
     <nav class="nav-links" aria-label="主导航">
-      {nav.map((item) => (
-        <div class:list={['nav-item', { 'has-menu': !!item.children, 'is-active': isActive(item) }]} data-nav-item>
+      {nav.map((item, index) => (
+        <>
+          {index > 0 && <span class="nav-chip-sep" aria-hidden="true"></span>}
+          <div class:list={['nav-item', { 'has-menu': !!item.children, 'is-active': isActive(item) }]} data-nav-item>
           {item.children ? (
             <button
               type="button"
@@ -75,7 +77,8 @@ function isActive(item: (typeof nav)[number]) {
               ))}
             </div>
           )}
-        </div>
+          </div>
+        </>
       ))}
     </nav>
 

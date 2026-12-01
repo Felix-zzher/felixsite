@@ -5,6 +5,7 @@ import BlogShell from '../components/BlogShell.astro';
 import CategoryBar from '../components/CategoryBar.astro';
 import PostCard from '../components/PostCard.astro';
 import Pagination from '../components/Pagination.astro';
+import SocialRail from '../components/SocialRail.astro';
 import Icon from '../components/Icon.astro';
 import { getAllPosts, formatDate } from '../lib/posts';
 
@@ -42,6 +43,8 @@ const latest = posts[0]?.data.date;
       <Pagination total={posts.length} pageSize={6} label="PAGE" />
     </BlogShell>
   </div>
+
+  <SocialRail />
 </BaseLayout>
 
 <style>

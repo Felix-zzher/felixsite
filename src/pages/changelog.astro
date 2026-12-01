@@ -4,6 +4,8 @@ import BlogShell from '../components/BlogShell.astro';
 import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import { changelog } from '../data/site';
+
+const latest = changelog[0];
 ---
 
 <BaseLayout title="更新日志" description="Felix 站点的版本更新记录。">
@@ -16,53 +18,189 @@ import { changelog } from '../data/site';
         description="记录每一次改版、修复与增加。网站不是一次交付，而是一种长期维护的状态。"
         meta={[
           { icon: 'clock', text: `${changelog.length} 个版本` },
-          { icon: 'terminal', text: changelog[0]?.version ?? 'v1.0.0' },
+          { icon: 'terminal', text: latest?.version ?? 'v1.0.0' },
           { icon: 'rss', text: 'RSS 可订阅' },
         ]}
       >
         <a href="/rss.xml" class="btn btn--small"><Icon name="rss" class="icon" /> RSS</a>
-        <a href="/about/" class="btn btn--small"><Icon name="info" class="icon" /> 关于本站</a>
+        <a href="/about-site/" class="btn btn--small"><Icon name="info" class="icon" /> 关于本站</a>
       </PageHead>
 
-      <div class="changelog">
-        {changelog.map((item, index) => (
-          <article class="panel changelog__item reveal">
-            <div class="changelog__rail">
-              <span class="changelog__dot"></span>
-              {index < changelog.length - 1 && <span class="changelog__line"></span>}
-            </div>
-            <div class="changelog__body">
-              <div class="changelog__head">
-                <span class="changelog__version">{item.version}</span>
-                <span class="changelog__tag">{item.tag}</span>
-                <span class="changelog__date">{item.date}</span>
+      <div class="changelog-layout">
+        <aside class="panel changelog-summary reveal">
+          <div class="changelog-summary__eyebrow">CURRENT BUILD</div>
+          <strong class="changelog-summary__version">{latest?.version}</strong>
+          <div class="changelog-summary__date">{latest?.date}</div>
+          <p>这一页会随每次部署更新。较大的结构改动记录版本号，小的修复也会留下痕迹。</p>
+          <div class="changelog-summary__rows">
+            <div><span>VERSIONS</span><b>{String(changelog.length).padStart(2, '0')}</b></div>
+            <div><span>LATEST</span><b>{latest?.date}</b></div>
+            <div><span>FEED</span><b><a href="/rss.xml">RSS / XML</a></b></div>
+          </div>
+          <a href="/about-site/" class="btn btn--small" style="margin-top:14px"><Icon name="info" class="icon" /> 关于本站</a>
+        </aside>
+
+        <div class="changelog-feed">
+          {changelog.map((item, index) => (
+            <article class="changelog-entry reveal">
+              <div class="changelog-entry__meta">
+                <span class="changelog-entry__version">{item.version}</span>
+                <span class="changelog-entry__date">{item.date}</span>
+                <span class="changelog-entry__tag">{item.tag}</span>
               </div>
-              <h2>{item.title}</h2>
-              <ul>
-                {item.items.map((text) => <li>{text}</li>)}
-              </ul>
-            </div>
-          </article>
-        ))}
+              <div class="changelog-entry__rail" aria-hidden="true">
+                <span class="changelog-entry__dot"></span>
+                {index < changelog.length - 1 && <span class="changelog-entry__line"></span>}
+              </div>
+              <div class="panel changelog-entry__card">
+                <h2>{item.title}</h2>
+                <ul>
+                  {item.items.map((text) => <li>{text}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </BlogShell>
   </div>
 </BaseLayout>
 
 <style>
-  .changelog { display: flex; flex-direction: column; gap: 12px; }
-  .changelog__item { display: flex; gap: 14px; padding: 16px 18px; position: relative; overflow: visible; }
-  .changelog__rail { position: relative; width: 14px; flex: 0 0 auto; display: flex; justify-content: center; }
-  .changelog__dot { width: 8px; height: 8px; background: var(--bg); border: 1px solid var(--accent); transform: rotate(45deg); margin-top: 5px; box-shadow: 0 0 10px var(--accent-soft); }
-  .changelog__line { position: absolute; top: 18px; bottom: -28px; width: 1px; background: var(--line); }
-  .changelog__body { min-width: 0; }
-  .changelog__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .changelog__version { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--accent); letter-spacing: .03em; }
-  .changelog__tag { font-family: var(--font-mono); font-size: 13px; letter-spacing: .1em; color: var(--faint); border: 1px solid var(--line); padding: 1px 5px; }
-  .changelog__date { margin-left: auto; font-family: var(--font-mono); font-size: 13px; color: var(--faint); }
-  .changelog__body h2 { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 7px; }
-  .changelog__body ul { margin-top: 7px; display: flex; flex-direction: column; gap: 4px; }
-  .changelog__body li { position: relative; padding-left: 13px; font-size: 13px; line-height: 1.7; color: var(--muted); }
-  .changelog__body li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); font-size: 13px; top: 2px; }
-  @media (max-width: 560px) { .changelog__date { margin-left: 0; width: 100%; } }
+  .changelog-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    align-items: start;
+    gap: 22px;
+  }
+  .changelog-summary {
+    position: sticky;
+    top: calc(var(--nav-h) + 26px);
+    padding: 18px;
+  }
+  .changelog-summary__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: .14em;
+    color: var(--faint);
+  }
+  .changelog-summary__version {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: 42px;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .changelog-summary__date {
+    margin-top: 5px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--faint);
+  }
+  .changelog-summary p {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+  .changelog-summary__rows {
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .changelog-summary__rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .changelog-summary__rows span { color: var(--faint); }
+  .changelog-summary__rows b { color: var(--ink); font-weight: 400; }
+  .changelog-summary__rows a { color: var(--accent); }
+
+  .changelog-feed { display: flex; flex-direction: column; }
+  .changelog-entry {
+    display: grid;
+    grid-template-columns: 86px 22px minmax(0, 1fr);
+    gap: 10px;
+    padding-bottom: 16px;
+  }
+  .changelog-entry__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    padding-top: 5px;
+    text-align: right;
+  }
+  .changelog-entry__version {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .changelog-entry__date,
+  .changelog-entry__tag {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--faint);
+  }
+  .changelog-entry__tag { letter-spacing: .08em; }
+  .changelog-entry__rail { position: relative; display: flex; justify-content: center; }
+  .changelog-entry__dot {
+    width: 8px;
+    height: 8px;
+    margin-top: 10px;
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px var(--accent-soft);
+  }
+  .changelog-entry__line {
+    position: absolute;
+    top: 22px;
+    bottom: -16px;
+    width: 1px;
+    background: var(--line);
+  }
+  .changelog-entry__card { padding: 15px 18px 17px; }
+  .changelog-entry__card h2 {
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--ink-strong);
+  }
+  .changelog-entry__card ul {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .changelog-entry__card li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .changelog-entry__card li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: var(--accent);
+    font-size: 12px;
+  }
+  @media (max-width: 900px) {
+    .changelog-layout { grid-template-columns: 1fr; }
+    .changelog-summary { position: static; }
+  }
+  @media (max-width: 560px) {
+    .changelog-entry { grid-template-columns: 18px minmax(0, 1fr); gap: 8px; padding-bottom: 15px; }
+    .changelog-entry__meta { grid-column: 2; flex-direction: row; align-items: center; flex-wrap: wrap; text-align: left; padding: 0; }
+    .changelog-entry__rail { grid-row: 1 / span 2; grid-column: 1; }
+    .changelog-entry__card { grid-column: 2; padding: 13px 14px; }
+  }
 </style>

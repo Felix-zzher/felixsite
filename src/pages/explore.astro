@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+
+const entries = [
+  {
+    title: '项目',
+    en: 'PROJECTS',
+    href: '/projects/',
+    icon: 'code',
+    desc: '从问题出发做出来的东西：数据、Agent、可视化与一些小工具。',
+    image: '/images/huaban-7034902604.webp',
+    tag: 'BUILD',
+  },
+  {
+    title: '相册',
+    en: 'GALLERY',
+    href: '/gallery/',
+    icon: 'album',
+    desc: '收集的插画、角色与 Q 版小人，按场景与角色归档。',
+    image: '/images/huaban-3554867093.webp',
+    tag: 'VISUAL',
+  },
+  {
+    title: '追番',
+    en: 'ANIME LOG',
+    href: '/anime/',
+    icon: 'film',
+    desc: '看过的动画、想看的清单和几句短评，慢慢补完。',
+    image: '/images/huaban-6190571779.webp',
+    tag: 'WATCH',
+  },
+  {
+    title: '工具',
+    en: 'TOOLS',
+    href: '/tools/',
+    icon: 'tools',
+    desc: '随机干员、字数统计、配色板，以及一些长期会用的小工具。',
+    image: '/images/huaban-6919208305.webp',
+    tag: 'UTILITY',
+  },
+  {
+    title: '赞助',
+    en: 'SPONSOR',
+    href: '/sponsor/',
+    icon: 'heart',
+    desc: '如果这里的内容对你有帮助，可以请我喝一杯咖啡。',
+    image: '/images/huaban-5295357271.webp',
+    tag: 'SUPPORT',
+  },
+  {
+    title: '小试牛刀',
+    en: 'TRIALS',
+    href: '/trials/',
+    icon: 'spark',
+    desc: 'K 歌、绘画和练习作品。一个还在生长的个人作品间。',
+    image: '/images/huaban-6602134933.webp',
+    tag: 'CREATE',
+    featured: true,
+  },
+];
+---
+
+<BaseLayout title="探索更多" description="Felix 的探索更多：项目、相册、追番、工具、赞助与小试牛刀。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="EXPLORE / 探索更多"
+        title="探索更多"
+        ghost="EXP"
+        description="主站之外的一些房间：作品、影像、工具，以及还没有完全长成的东西。"
+        meta={[
+          { icon: 'layers', text: '6 个入口' },
+          { icon: 'spark', text: '持续补充中' },
+          { icon: 'shield', text: '个人非商业展示' },
+        ]}
+      >
+        <a href="/contact/" class="btn btn--small"><Icon name="mail" class="icon" /> 联系我</a>
+        <a href="/" class="btn btn--small"><Icon name="home" class="icon" /> 返回主页</a>
+      </PageHead>
+
+      <div class="explore-grid">
+        {entries.map((entry) => (
+          <a
+            href={entry.href}
+            class:list={['panel', 'explore-card', 'reveal', { 'explore-card--featured': entry.featured }]}
+          >
+            <div class="explore-card__image" style={`background-image:url('${entry.image}')`}></div>
+            <div class="explore-card__body">
+              <div class="explore-card__top">
+                <span class="explore-card__icon"><Icon name={entry.icon} size={18} /></span>
+                <span class="mono explore-card__tag">{entry.tag}</span>
+              </div>
+              <h2>{entry.title}</h2>
+              <span class="explore-card__en">{entry.en}</span>
+              <p>{entry.desc}</p>
+              <span class="explore-card__go">进入 <Icon name="arrow-right" size={13} /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .explore-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .explore-card { display: flex; flex-direction: column; min-height: 280px; overflow: hidden; }
+  .explore-card--featured { grid-column: span 2; }
+  .explore-card__image {
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+    filter: saturate(.82);
+    transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .4s;
+  }
+  .explore-card:hover .explore-card__image { transform: scale(1.04); filter: saturate(1); }
+  .explore-card__body { position: relative; padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+  .explore-card__top { display: flex; align-items: center; justify-content: space-between; }
+  .explore-card__icon { width: 32px; height: 32px; display: grid; place-items: center; color: var(--accent); border: 1px solid var(--accent-line); background: var(--accent-soft); }
+  .explore-card__tag { font-size: 13px; color: var(--faint); letter-spacing: .1em; }
+  .explore-card h2 { margin-top: 10px; font-family: var(--font-display); font-size: 22px; line-height: 1.1; color: var(--ink-strong); }
+  .explore-card__en { margin-top: 3px; font-family: var(--font-mono); font-size: 13px; letter-spacing: .1em; color: var(--faint); }
+  .explore-card p { margin-top: 8px; font-size: 14px; line-height: 1.75; color: var(--muted); }
+  .explore-card__go { margin-top: auto; padding-top: 12px; display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
+  .explore-card--featured { min-height: 300px; }
+  .explore-card--featured .explore-card__image { height: 190px; }
+  @media (max-width: 760px) {
+    .explore-grid { grid-template-columns: 1fr; }
+    .explore-card--featured { grid-column: span 1; }
+  }
+</style>

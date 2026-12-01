@@ -4,12 +4,6 @@ import BlogShell from '../components/BlogShell.astro';
 import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import { meta } from '../data/site';
-
-const seeds = [
-  { name: '墨鸢', date: '2026.11.20', text: '新的首屏很有泰拉的感觉，祝长期更新。' },
-  { name: '雪', date: '2026.11.18', text: '三栏布局在窄屏上的处理很舒服，音乐也选得好。' },
-  { name: '匿名访客', date: '2026.11.16', text: '在搜索里输入「方舟」找到了那篇审美笔记，写得很好。' },
-];
 ---
 
 <BaseLayout title="留言板" description="给 Felix 留言。">
@@ -21,8 +15,8 @@ const seeds = [
         ghost="MSG"
         description="不用登录，也不用想好开场白。留下一点痕迹，我大概率会看到。"
         meta={[
-          { icon: 'message', text: '本地演示留言' },
-          { icon: 'shield', text: '不会上传到服务器' },
+          { icon: 'message', text: '真实留言' },
+          { icon: 'shield', text: 'Cloudflare D1 存储' },
           { icon: 'mail', text: meta.email },
         ]}
       >
@@ -50,36 +44,24 @@ const seeds = [
               </div>
               <div class="form-actions">
                 <button type="submit" class="btn btn--primary"><Icon name="send" class="icon" /> 留下这句话</button>
-                <span class="form-note">本地保存 · 清除浏览器数据会消失</span>
+                <span class="form-note">发布后立即显示，存入站点数据库。</span>
               </div>
             </form>
-            <p class="form-note" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
-              想接入真实后端？推荐 <a href="https://waline.js.org/" target="_blank" rel="noopener" style="color:var(--accent)">Waline</a>
-              或 <a href="https://giscus.app/" target="_blank" rel="noopener" style="color:var(--accent)">Giscus</a>，
-              替换本页表单即可。
-            </p>
           </div>
         </section>
 
         <section class="panel reveal">
           <div class="panel__head">
             <div class="panel__title"><Icon name="message" class="icon" /><strong>最近留言</strong></div>
-            <span class="panel__en">{String(seeds.length).padStart(2, '0')} MESSAGES</span>
+            <span class="panel__en">MESSAGES</span>
           </div>
           <div class="panel__body">
             <div class="guest-list" data-guestbook-list>
-              {seeds.map((seed) => (
-                <div class="guest-item">
-                  <div class="guest-item__avatar">{seed.name.slice(0, 1).toUpperCase()}</div>
-                  <div>
-                    <div class="guest-item__head">
-                      <span class="guest-item__name">{seed.name}</span>
-                      <span class="guest-item__date">{seed.date}</span>
-                    </div>
-                    <div class="guest-item__text">{seed.text}</div>
-                  </div>
-                </div>
-              ))}
+              <div class="empty-state">
+                <div class="empty-state__icon">◇</div>
+                <h3>正在读取留言</h3>
+                <p>真实留言会显示在这里。</p>
+              </div>
             </div>
           </div>
         </section>

@@ -3,8 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BlogShell from '../components/BlogShell.astro';
 import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
-import SocialMatrix from '../components/SocialMatrix.astro';
-import { friends, meta } from '../data/site';
+import { meta } from '../data/site';
 ---
 
 <BaseLayout title="友链" description="Felix 的友链与友链申请说明。">
@@ -16,47 +15,22 @@ import { friends, meta } from '../data/site';
         ghost="LINK"
         description="互联网上一些值得被看见的小站。交换链接不是交换流量，而是交换一个长期观察彼此的窗口。"
         meta={[
-          { icon: 'friends', text: `${friends.length} 个站点` },
+          { icon: 'friends', text: '实时读取已通过友链' },
           { icon: 'link', text: '欢迎交换友链' },
-          { icon: 'shield', text: '人工检查 · 无跟踪' },
+          { icon: 'shield', text: '提交后人工审核' },
         ]}
       >
-        <a href="#social-matrix" class="btn btn--primary"><Icon name="link" class="icon" /> 全媒体矩阵</a>
+        <a href="/contact/" class="btn btn--primary"><Icon name="mail" class="icon" /> 联系我</a>
         <a href="#apply" class="btn btn--small"><Icon name="send" class="icon" /> 申请友链</a>
         <a href="/" class="btn btn--small"><Icon name="home" class="icon" /> 返回主页</a>
       </PageHead>
 
-      <SocialMatrix />
-
-      <div class="friend-grid">
-        {friends.map((friend) => (
-          <article class="panel friend-card reveal" style={`--fr-color:${friend.color}`}>
-            <img class="friend-card__avatar" src={friend.avatar} alt={`${friend.name} 的头像`} loading="lazy" width="52" height="52" />
-            <div class="friend-card__body">
-              <div class="friend-card__top">
-                <span class="friend-card__name">{friend.name}</span>
-                <span class="friend-card__en">{friend.en}</span>
-              </div>
-              <p class="friend-card__slogan">{friend.slogan}</p>
-              <div class="friend-card__meta">
-                <span>UPDATED {friend.updated}</span>
-                <span>VISITS {friend.visits.toLocaleString('en-US')}</span>
-              </div>
-              <div class="friend-card__tags">
-                {friend.tags.map((tag) => <span class="tag">#{tag}</span>)}
-              </div>
-            </div>
-            <a
-              href={friend.url}
-              target={friend.url.startsWith('http') ? '_blank' : undefined}
-              rel="noopener"
-              class="friend-card__go"
-              aria-label={`访问 ${friend.name}`}
-            >
-              <Icon name="external" size={14} />
-            </a>
-          </article>
-        ))}
+      <div class="friend-grid" data-friends-list>
+        <div class="empty-state">
+          <div class="empty-state__icon">◇</div>
+          <h3>正在读取友链</h3>
+          <p>审核通过的友链会显示在这里。</p>
+        </div>
       </div>
 
       <section class="panel" id="apply">
@@ -73,7 +47,7 @@ import { friends, meta } from '../data/site';
               </p>
               <div class="friend-info">
                 <div><span>NAME</span><b>{meta.name}</b></div>
-                <div><span>URL</span><b>https://your-domain.com</b></div>
+                <div><span>URL</span><b>https://felixsite.pages.dev/</b></div>
                 <div><span>DESC</span><b>{meta.tagline}</b></div>
                 <div><span>AVATAR</span><b>{meta.avatar}</b></div>
               </div>
@@ -95,13 +69,18 @@ import { friends, meta } from '../data/site';
                 <label for="friend-avatar">头像地址</label>
                 <input id="friend-avatar" name="avatar" type="url" placeholder="https://…/avatar.png" />
               </div>
+              <div class="form-field form-field--full">
+                <label for="friend-tags">标签（可选，逗号分隔）</label>
+                <input id="friend-tags" name="tags" type="text" placeholder="blog, design" maxlength="80" />
+              </div>
+              <div class="form-field form-field--full" style="position:absolute;left:-9999px" aria-hidden="true">
+                <label for="friend-website">Website</label>
+                <input id="friend-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
               <div class="form-actions">
                 <button type="submit" class="btn btn--primary"><Icon name="send" class="icon" /> 提交申请</button>
-                <span class="form-note">当前为前端演示，不会真正发送。</span>
+                <span class="form-note">提交后进入人工审核，通过后展示。</span>
               </div>
-              <p class="form-note" data-friend-msg hidden style="color:var(--ok);grid-column:1/-1">
-                ✓ 已记录在本地。接入表单服务后即可真正发送。
-              </p>
             </form>
           </div>
         </div>
@@ -125,13 +104,3 @@ import { friends, meta } from '../data/site';
   .friend-info b { color: var(--ink); font-weight: 400; word-break: break-all; }
   @media (max-width: 860px) { .friend-apply-grid { grid-template-columns: 1fr; } }
 </style>
-
-<script>
-  const form = document.querySelector<HTMLFormElement>('[data-friend-form]');
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const msg = document.querySelector<HTMLElement>('[data-friend-msg]');
-    if (msg) msg.hidden = false;
-    form.reset();
-  });
-</script>

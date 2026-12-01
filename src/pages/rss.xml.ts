@@ -8,7 +8,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: `${meta.name} · 罗德岛档案`,
     description: meta.description,
-    site: context.site ?? 'https://felix-vauclaire.example.com',
+    site: context.site ?? 'https://felixsite.pages.dev',
     trailingSlash: true,
     items: posts.map((post) => ({
       title: post.data.title,

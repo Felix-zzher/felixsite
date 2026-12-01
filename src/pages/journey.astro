@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../components/BlogShell.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+
+const chapters = [
+  {
+    index: '01',
+    kicker: 'INTERNSHIP / 找实习',
+    title: '先把自己放进真实的问题里',
+    text: '最开始投实习时，我总想把简历改到完美再投。后来发现真正有效的是先进入问题：看岗位在解决什么、团队缺什么、我能拿什么作品证明自己。',
+    points: ['先做一份能讲清楚的项目作品，而不是堆技能关键词', '面试里少背答案，多讲取舍和踩坑', '被拒后复盘岗位匹配度，不把结果等同于能力'],
+  },
+  {
+    index: '02',
+    kicker: 'MASTER / 申请英硕',
+    title: '把经历翻译成一条清晰的主线',
+    text: '申请材料不是经历的堆积，而是回答三个问题：我为什么是这个方向、我做过什么、接下来想研究什么。个人陈述改了很多版，最后留下的都是具体的事。',
+    points: ['先定方向，再选项目和文书素材', '推荐信找真正了解你的人', '雅思/语言成绩尽早解决，别让它挤压作品集'],
+  },
+  {
+    index: '03',
+    kicker: 'PROJECTS / 做项目',
+    title: '从「能跑」到「可以被使用」',
+    text: '项目最容易停在 demo。真正拉开差距的是数据清洗、错误处理、文档和交付。现在做项目会先写清楚边界，再决定技术栈，最后留出时间做一次完整的验收。',
+    points: ['先写一页问题说明，再写代码', '把结果做成别人能复现的流程', '记录失败方案，比只展示成功更有价值'],
+  },
+  {
+    index: '04',
+    kicker: 'MINDSET / 心态与方法',
+    title: '允许慢，但不能停',
+    text: 'Gap year 最大的敌人不是没有机会，而是没有反馈。我给自己设了很短的反馈周期：每天留下一点可验证的进度，每周做一次复盘，每月允许一次方向调整。',
+    points: ['用状态管理代替任务堆积', '每周至少留下一个可展示的产出', '焦虑时先做一件十分钟能完成的小事'],
+  },
+];
+---
+
+<BaseLayout title="作战记录" description="Felix 的作战记录：找实习、申请英硕、做项目与心态复盘。">
+  <div id="main-grid" style="padding-top:calc(var(--nav-h) + 34px)">
+    <BlogShell>
+      <PageHead
+        eyebrow="COMBAT LOG / 作战记录"
+        title="作战记录"
+        ghost="LOG"
+        description="不是教程，也不是成功学。这里记录我找实习、申请英硕、做项目时真实的判断、踩坑和复盘。"
+        meta={[
+          { icon: 'terminal', text: '4 个章节' },
+          { icon: 'clock', text: '持续更新' },
+          { icon: 'user', text: 'Felix 的第一人称' },
+        ]}
+      >
+        <a href="/about/" class="btn btn--small"><Icon name="user" class="icon" /> 你好Felix</a>
+        <a href="/posts/" class="btn btn--small"><Icon name="article" class="icon" /> 金属光年</a>
+      </PageHead>
+
+      <div class="journey-list">
+        {chapters.map((chapter) => (
+          <article class="panel journey-card reveal">
+            <div class="journey-card__index">{chapter.index}</div>
+            <div class="journey-card__body">
+              <div class="journey-card__kicker">{chapter.kicker}</div>
+              <h2>{chapter.title}</h2>
+              <p>{chapter.text}</p>
+              <ul>
+                {chapter.points.map((point) => <li>{point}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <section class="panel reveal">
+        <div class="panel__body" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <div>
+            <div class="mono" style="font-size:13px;letter-spacing:.12em;color:var(--accent)">NEXT / 下一段记录</div>
+            <p style="margin-top:6px;font-size:15px;color:var(--muted)">如果你也在准备实习或申请，欢迎来咖啡厅聊聊。</p>
+          </div>
+          <a href="/chat/" class="btn btn--primary"><Icon name="chat" class="icon" /> 去咖啡厅</a>
+        </div>
+      </section>
+    </BlogShell>
+  </div>
+</BaseLayout>
+
+<style>
+  .journey-list { display: flex; flex-direction: column; gap: 14px; }
+  .journey-card {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 18px;
+    padding: 22px 24px;
+  }
+  .journey-card__index {
+    font-family: var(--font-display);
+    font-size: 34px;
+    line-height: 1;
+    color: var(--accent);
+    border-right: 1px solid var(--line);
+    padding-right: 12px;
+  }
+  .journey-card__kicker {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: .14em;
+    color: var(--accent);
+  }
+  .journey-card h2 {
+    margin-top: 7px;
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    line-height: 1.35;
+    color: var(--ink-strong);
+  }
+  .journey-card p {
+    margin-top: 9px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--muted);
+  }
+  .journey-card ul {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .journey-card li {
+    position: relative;
+    padding-left: 17px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .journey-card li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+  @media (max-width: 640px) {
+    .journey-card { grid-template-columns: 1fr; gap: 10px; padding: 18px; }
+    .journey-card__index { border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 10px; font-size: 28px; }
+  }
+</style>

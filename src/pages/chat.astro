@@ -4,13 +4,6 @@ import BlogShell from '../components/BlogShell.astro';
 import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import { meta } from '../data/site';
-
-const members = [
-  { name: '阿米娅', en: 'AMIYA', avatar: '/images/q_amiya.png', status: '在线' },
-  { name: 'W', en: 'W', avatar: '/images/q_dusk.png', status: '在线' },
-  { name: '德克萨斯', en: 'TEXAS', avatar: '/images/q_texas.png', status: '在线' },
-  { name: '慕斯', en: 'MOUSSE', avatar: '/images/q_mousse.png', status: '离开' },
-];
 ---
 
 <BaseLayout title="咖啡厅" description="博士的咖啡间：一个缓慢、安静的聊天室。">
@@ -22,9 +15,9 @@ const members = [
         ghost="COM"
         description="一个不需要秒回的地方。聊聊近况、技术、音乐，或者只是坐下来喝点东西。"
         meta={[
-          { icon: 'chat', text: '4 人在线' },
-          { icon: 'shield', text: '本地演示房间' },
-          { icon: 'clock', text: '消息保存在浏览器' },
+          { icon: 'chat', text: '真实留言房间' },
+          { icon: 'shield', text: 'Cloudflare D1 存储' },
+          { icon: 'clock', text: '按时间倒序加载' },
         ]}
       >
         <a href="/guestbook/" class="btn btn--small"><Icon name="message" class="icon" /> 留言板</a>
@@ -37,7 +30,7 @@ const members = [
             <img class="chat-head__avatar" src="/images/q_amiya.png" alt="" />
             <div>
               <div class="chat-head__title">罗德岛咖啡厅 · #general</div>
-              <div class="chat-head__status">● 4 ONLINE · 信号稳定</div>
+              <div class="chat-head__status">● LIVE · 信号稳定</div>
             </div>
             <span class="mono" style="margin-left:auto;font-size: 13px;letter-spacing:.1em;color:var(--faint)">ROOM-07</span>
           </div>
@@ -50,10 +43,11 @@ const members = [
             {['☕', '🌙', '✨', '📎', '🫡', '🐰'].map((emoji) => (
               <button type="button" data-chat-emoji aria-label={`插入 ${emoji}`}>{emoji}</button>
             ))}
-            <span class="mono" style="margin-left:auto;font-size: 13px;color:var(--faint);letter-spacing:.08em">LOCAL DEMO</span>
+            <span class="mono" style="margin-left:auto;font-size: 13px;color:var(--faint);letter-spacing:.08em">D1 · LIVE</span>
           </div>
 
           <form class="chat-input" data-chat-form>
+            <input class="chat-input__name" type="text" data-chat-name placeholder="昵称" maxlength="24" autocomplete="nickname" aria-label="你的昵称" />
             <input type="text" data-chat-input placeholder="说点什么…（Enter 发送）" maxlength="200" autocomplete="off" aria-label="聊天输入" />
             <button type="submit" class="btn btn--primary btn--small"><Icon name="send" class="icon" /> 发送</button>
           </form>
@@ -62,23 +56,8 @@ const members = [
         <aside class="chat-side">
           <section class="panel">
             <div class="panel__head">
-              <div class="panel__title"><Icon name="friends" class="icon" /><strong>在线成员</strong></div>
-              <span class="panel__en">04 / 06</span>
-            </div>
-            <div class="panel__body" style="padding-top:6px">
-              {members.map((member) => (
-                <div class="chat-user">
-                  <img src={member.avatar} alt="" loading="lazy" />
-                  <span>{member.name}</span>
-                  <i style={member.status === '离开' ? 'background:var(--faint)' : ''}></i>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section class="panel">
-            <div class="panel__head">
               <div class="panel__title"><Icon name="info" class="icon" /><strong>房间规则</strong></div>
+              <span class="panel__en">RULES</span>
             </div>
             <div class="panel__body">
               <ul style="display:flex;flex-direction:column;gap:6px">
@@ -88,7 +67,7 @@ const members = [
                 <li class="form-note">· 慢一点回复也没关系。</li>
               </ul>
               <p class="form-note" style="margin-top:10px">
-                当前为前端演示，消息仅保存在你的浏览器。若要真实多人在线，可接入 Waline、Matrix 或自建 WebSocket 服务。
+                消息会实时写入 Cloudflare D1，刷新后仍然保留。请勿发布隐私信息。
               </p>
             </div>
           </section>
