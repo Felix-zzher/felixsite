@@ -1,8 +1,0 @@
-name = "felix-site"
-compatibility_date = "2026-12-01"
-pages_build_output_dir = "dist"
-
-[[d1_databases]]
-binding = "DB"                    # 代码中使用的绑定名，必须为 DB
-database_name = "felix-site"      # 你在 Cloudflare 后台创建的 D1 数据库名称
-database_id = "77f55e20-a096-44b2-b0d2-df0fdd3b12d5"   # 替换成你在 Cloudflare 后台复制的真实 Database ID
